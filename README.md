@@ -29,6 +29,11 @@ Von da an läuft alles automatisch:
 
 **Optional:** Wer das Abholen unabhängig von Besuchern möchte, lässt einen kostenlosen Dienst wie cron-job.org einmal pro Woche diese Adresse aufrufen: `https://www.goebus.de/verbund-tarife/abgleich.php`.
 
+## Neu in Fassung 73 (efahrten.py 1.3)
+
+- **Hochladen:** `efahrten.py` und `README.md`.
+- **RVHI-Linien in der Liste der SVHI:** Die E-Fahrten der Linien 5/43 und 51 stehen in der Liste der SVHI, gefahren werden die Linien aber vom RVHI. Liegt eine Linie der SVHI-Liste im Liniennetz der RVHI (`HaltLinien.netz_linien('RVHI')`), bekommt der Eintrag `betreiber = "RVHI"` und `linie_netz = "rvhi"`; der Verbund bleibt ROSA (Tarif). Ausnahmen: `RVHI_NICHT`.
+
 ## Neu in Fassung 71 (liniennetz.py 3.10, efahrten.py 1.2)
 
 - **Hochladen:** `liniennetz.py`, `efahrten.py` und `README.md`. Der Workflow bleibt.

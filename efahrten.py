@@ -27,8 +27,10 @@ import urllib.request
 
 import schulverkehr as S
 
-VERSION = '1.2'   # Fassung 71: Linienzuordnung aus der Verwaltung (bestätigt/umgehängt), mögliche Linien je Fahrt
+VERSION = '1.3'   # Fassung 73: Linien der RVHI in der Liste der SVHI (5/43, 51) als Angebot des RVHI
+# 1.2 (Fassung 71): Linienzuordnung aus der Verwaltung (bestätigt/umgehängt), mögliche Linien je Fahrt
 # 1.1 (Fassung 70): Haltestellen je Verbund, Linien-Zuordnung über die Haltestellen, Einträge je Linie
+RVHI_NICHT = set()   # 1.3: Linien, die trotz gleicher Nummer im RVHI-Netz der SVHI gehören (bisher keine)
 ZUORDNUNG = {}   # 1.2: aus efahrten-quellen.json („zuordnung“: Schlüssel der Fahrt → Linie oder „-“)
 UA = 'GoeBUS-EFahrten/' + VERSION + ' (+https://www.goebus.de)'
 VERBUND_NAME = {'rosa': 'ROSA', 'rvhi': 'RVHI', 'vsn': 'VSN'}
@@ -652,6 +654,19 @@ class HaltLinien:
             pass
         return h
 
+    def netz_linien(self, netz):
+        """1.3: alle Linien eines Netzes (aus Haltestellen und Linienfolgen)"""
+        c = getattr(self, '_netz', None)
+        if c is None:
+            c = self._netz = {}
+        if netz not in c:
+            m = set((getattr(self, 'folgen', None) or {}).get(netz, {}).keys())
+            for zelle in self.gitter.values():
+                for _, _, je in zelle:
+                    m |= je.get(netz, set())
+            c[netz] = m
+        return c[netz]
+
     def an(self, lon, lat, netz, max_m=220):
         gx, gy = int(lon / 0.003), int(lat / 0.002)
         best, bd = set(), max_m / 1000.0
@@ -776,6 +791,11 @@ def nach_linien_teilen(p, hl, zuordnung=None):
         q['linie'] = li
         q['kurz'] = li or 'E'
         q['titel'] = ('Linie ' + li) if li else 'E-Fahrten über mehrere Linien'
+        if p['art'] == 'svhi' and li and hasattr(hl, 'netz_linien'):    # 1.3: 5/43, 51 … fährt der RVHI, auch wenn sie in der Liste der SVHI stehen
+            rv, sv = hl.netz_linien('RVHI'), RVHI_NICHT
+            if li not in sv and (li in rv or all(x in rv for x in li.split('/'))):
+                q['betreiber'] = 'RVHI'
+                q['linie_netz'] = 'rvhi'
         out.append(q)
     return out
 

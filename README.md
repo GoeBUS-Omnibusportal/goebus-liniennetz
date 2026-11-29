@@ -29,6 +29,14 @@ Von da an läuft alles automatisch:
 
 **Optional:** Wer das Abholen unabhängig von Besuchern möchte, lässt einen kostenlosen Dienst wie cron-job.org einmal pro Woche diese Adresse aufrufen: `https://www.goebus.de/verbund-tarife/abgleich.php`.
 
+## Neu in Fassung 71 (liniennetz.py 3.10, efahrten.py 1.2)
+
+- **Hochladen:** `liniennetz.py`, `efahrten.py` und `README.md`. Der Workflow bleibt.
+- **Lage von Haltestellen aus der Verwaltung:** `halte-korrektur.json` neben den Regeln (oder `--korrektur`/`GOEBUS_KORREKTUR`). Gleichnamige Halte im Umkreis von 5 km bekommen die gesetzte Lage – in `haltestellen.json` (Feld `korrigiert`), beim Verorten von Schülerverkehr und E-Fahrten; unbekannte Namen (Schulhalte wie „Sibbesse, Schule“) kommen als zusätzliche Halte dazu.
+- **Vorschläge:** `halte-abweichungen.json` – Haltestellen, die 80–600 m neben der gleichnamigen Haltestelle in OpenStreetMap liegen (nur Vorschläge, nichts wird verschoben).
+- **Wochenende:** Fahrten am Stichtag (Mittwoch) und am folgenden Samstag/Sonntag je Linie → `properties.wochenende = "nur"` mit `wochenende_tage`, `wochenende_ziele` (Ziele nur am Wochenende, z. B. VSN 250 bis Neuhaus) und `fahrten_woche = [Mi, Sa, So]`; in `stand.json` `wochenende`.
+- **E-Fahrten 1.2:** Entscheidungen der Verwaltung (`zuordnung` in `efahrten-quellen.json`, Schlüssel Quelle|erster Halt|erste Zeit|letzter Halt) gehen vor; je ermittelter Fahrt `linie_moeglich`.
+
 ## Neu in Fassung 70 (liniennetz.py 3.9, efahrten.py 1.1, schulverkehr.py 1.3)
 
 - **Hochladen:** `liniennetz.py`, `efahrten.py`, `schulverkehr.py` und `README.md`. Der Workflow bleibt wie in Fassung 69.

@@ -27,7 +27,9 @@ import urllib.request
 
 import schulverkehr as S
 
-VERSION = '1.1'   # Fassung 70: Haltestellen je Verbund, Linien-Zuordnung über die Haltestellen, Einträge je Linie
+VERSION = '1.2'   # Fassung 71: Linienzuordnung aus der Verwaltung (bestätigt/umgehängt), mögliche Linien je Fahrt
+# 1.1 (Fassung 70): Haltestellen je Verbund, Linien-Zuordnung über die Haltestellen, Einträge je Linie
+ZUORDNUNG = {}   # 1.2: aus efahrten-quellen.json („zuordnung“: Schlüssel der Fahrt → Linie oder „-“)
 UA = 'GoeBUS-EFahrten/' + VERSION + ' (+https://www.goebus.de)'
 VERBUND_NAME = {'rosa': 'ROSA', 'rvhi': 'RVHI', 'vsn': 'VSN'}
 MONATE = {'januar': 1, 'februar': 2, 'märz': 3, 'maerz': 3, 'april': 4, 'mai': 5, 'juni': 6, 'juli': 7, 'august': 8, 'september': 9,
@@ -709,17 +711,51 @@ def linie_finden(f, verbund, hl, erlaubt=None, folgen=None):
     return kand[0]
 
 
-def nach_linien_teilen(p, hl):
-    """1.1: Einträge der SVHI-Liste und der GöVB-Linienfahrpläne je Linie (wie überall im Liniennetz) → Liste von Einträgen"""
+def fahrt_schluessel(p, f):
+    """1.2: Schlüssel einer Fahrt wie in der Verwaltung (f71EfSchluessel): Quelle|erster Halt|erste Zeit|letzter Halt"""
+    h = f.get('halte') or []
+    a = (list(h[0]) + ['', ''])[:2] if h else ['', '']
+    z = (list(h[-1]) + [''])[:1] if h else ['']
+    return '%s|%s|%s|%s' % (p.get('quelle') or '', a[0] or '', a[1] or '', z[0] or '')
+
+
+def linien_moeglich(f, verbund, hl, erlaubt=None, n=3):
+    """1.2: Linien, die an den Halten der Fahrt halten (häufigste zuerst) – Auswahl für die Verwaltung"""
+    if erlaubt:
+        return sorted(erlaubt, key=lambda r: (len(r), r))
+    from collections import Counter
+    netz = NETZ_NAME.get(verbund, verbund.upper())
+    zahl = Counter()
+    for l in f.get('lage') or []:
+        if l and l[2] != 'ort':
+            for r in hl.an(l[0], l[1], netz):
+                if not re.match(r'^N\d', r):
+                    zahl[r] += 1
+    return [r for r, _ in zahl.most_common(n)]
+
+
+def nach_linien_teilen(p, hl, zuordnung=None):
+    """1.1: Einträge der SVHI-Liste und der GöVB-Linienfahrpläne je Linie (wie überall im Liniennetz) → Liste von Einträgen
+    1.2: Entscheidungen der Verwaltung (zuordnung) gehen vor; je ermittelter oder offener Fahrt die möglichen Linien"""
     if p.get('art') not in ('svhi', 'matrix'):
         return [p]
+    zuordnung = ZUORDNUNG if zuordnung is None else zuordnung
     erlaubt = None
     if p.get('art') == 'matrix' and p.get('linien'):
         erlaubt = set(p['linien'])
     for f in p['fahrten']:
         li = str(f.get('linie') or '')
+        z = zuordnung.get(fahrt_schluessel(p, f)) if zuordnung else None
+        if z:
+            f['linie'] = '' if z == '-' else z
+            f['linie_bestaetigt'] = True               # in der Verwaltung entschieden
+            f.pop('linie_ermittelt', None)
+            continue
         if p['art'] == 'matrix' and li and '/' not in li:
             continue                                   # „E22“: Linie steht im Fahrplan
+        moegl = linien_moeglich(f, p['verbund'], hl, erlaubt)
+        if moegl:
+            f['linie_moeglich'] = moegl
         gef = linie_finden(f, p['verbund'], hl, erlaubt, getattr(hl, 'folgen', None))
         if gef:
             f['linie'] = gef
@@ -913,4 +949,7 @@ def quellen_laden(url_oder_pfad, log=print):
         log('E-Fahrten: Liste der Zusatzfahrpläne nicht geladen –', ex)
         return []
     e = d.get('quellen') if isinstance(d, dict) else d
+    if isinstance(d, dict) and isinstance(d.get('zuordnung'), dict):
+        ZUORDNUNG.clear()
+        ZUORDNUNG.update({str(k): str(v) for k, v in d['zuordnung'].items()})
     return [x for x in (e or []) if isinstance(x, dict) and x.get('id')]

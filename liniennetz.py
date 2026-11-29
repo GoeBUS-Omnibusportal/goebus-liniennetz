@@ -43,7 +43,7 @@ import urllib.request
 import zipfile
 from collections import Counter, defaultdict
 
-VERSION = '3.9'
+VERSION = '3.10'   # Fassung 71: Lage von Haltestellen aus der Verwaltung (halte-korrektur.json)
 
 # 3.1 (Fassung 60): IPv4 zuerst – auf den GitHub-Rechnern scheiterten Verbindungen über IPv6 („Network is unreachable“ bei Overpass)
 import socket as _socket
@@ -732,6 +732,56 @@ def schultage(z, fahrten, dienst):
         log('Schultage: %s nicht mehr in den Fahrplandaten (%d Fahrten)' % (d.strftime('%d.%m.%Y'), sum(n_f.values())))
 
 
+WOCHE = {'tage': [], 'je': {}}    # 3.10 (Fassung 71): route_id → (Fahrten Mittwoch, Samstag, Sonntag, Ziele nur am Wochenende)
+
+
+def wochenende(z, fahrten, dienst):
+    """3.10: Fahrten am Stichtag (Mittwoch) und am folgenden Samstag und Sonntag je Linie – Wochenendlinien (VSN 8, 9) und
+    Ziele, die nur am Wochenende angefahren werden (VSN 250 bis Neuhaus)"""
+    import datetime as _dt
+    st = stichtag()
+    tage = {'w': st, 'sa': st + _dt.timedelta(days=3), 'so': st + _dt.timedelta(days=4)}
+    akt = {k: dienste_am(z, d) for k, d in tage.items()}
+    zahl = {k: Counter() for k in tage}
+    ziele = {k: defaultdict(set) for k in tage}
+    for t, (rid, _, hs, _) in fahrten.items():
+        s = dienst.get(t)
+        for k, a in akt.items():
+            if s in a:
+                zahl[k][rid] += 1
+                if hs:
+                    ziele[k][rid].add(hs)
+    if not (sum(zahl['sa'].values()) + sum(zahl['so'].values())) or not sum(zahl['w'].values()):
+        log('Wochenende: die Fahrplandaten decken %s/%s nicht ab' % (tage['sa'].isoformat(), tage['so'].isoformat()))
+        return
+    WOCHE['tage'] = [d.isoformat() for d in (tage['w'], tage['sa'], tage['so'])]
+    for rid in set(zahl['w']) | set(zahl['sa']) | set(zahl['so']):
+        we = sorted((ziele['sa'][rid] | ziele['so'][rid]) - ziele['w'][rid])
+        WOCHE['je'][rid] = (zahl['w'][rid], zahl['sa'][rid], zahl['so'][rid], we[:4])
+    log('Wochenende: %d Linienvarianten fahren nur am Wochenende' % sum(1 for v in WOCHE['je'].values() if not v[0] and (v[1] or v[2])))
+
+
+def wochenende_setzen(feats):
+    """3.10: properties.wochenende = 'nur' (Mittwoch keine Fahrt, Sa/So schon) mit wochenende_tage ('Sa', 'So', 'Sa und So');
+    wochenende_ziele = Ziele, die nur am Wochenende vorkommen („Neuhaus“); fahrten_woche = [Mi, Sa, So]"""
+    if not WOCHE['tage']:
+        return
+    for f in feats:
+        p = f['properties']
+        rids = [r for r in str(p.get('gtfs:route_id') or '').split(';') if r in WOCHE['je']]
+        if not rids:
+            continue
+        w = sum(WOCHE['je'][r][0] for r in rids); sa = sum(WOCHE['je'][r][1] for r in rids); so = sum(WOCHE['je'][r][2] for r in rids)
+        p['fahrten_woche'] = [w, sa, so]
+        if not w and (sa or so):
+            p['wochenende'] = 'nur'
+            p['wochenende_tage'] = 'Sa und So' if sa and so else ('Sa' if sa else 'So')
+        elif w:
+            ziele = sorted({z for r in rids for z in WOCHE['je'][r][3]})
+            if ziele:
+                p['wochenende_ziele'] = ziele
+
+
 def schultage_setzen(feats):
     """3.4: properties.schultage = 'nur' (keine Fahrt am Ferientag) oder 'weniger' (höchstens halb so viele), ferientag = Datum"""
     if not SCHULE['tag']:
@@ -900,6 +950,10 @@ def gtfs_auswerten(pfad, kreise, verbuende):
         schultage(z, fahrten, dienst)
     except Exception as e:    # 3.4: freiwillig
         log('Schultage nicht ermittelt:', e)
+    try:
+        wochenende(z, fahrten, dienst)    # 3.10 (Fassung 71)
+    except Exception as e:
+        log('Wochenende nicht ermittelt:', e)
     del dienst
 
     # Linienwege aus den Fahrplandaten (shapes.txt) – nur für die ausgewählten Fahrten
@@ -1017,6 +1071,7 @@ def gtfs_auswerten(pfad, kreise, verbuende):
         vorher = len(ergebnis[slug])
         ergebnis[slug] = zusammenfassen(ergebnis[slug])
         schultage_setzen(ergebnis[slug])    # 3.4 (Fassung 64)
+        wochenende_setzen(ergebnis[slug])   # 3.10 (Fassung 71)
         log(slug, len(ergebnis[slug]), 'Linien aus den Fahrplandaten', '(%d Einträge zusammengefasst)' % (vorher - len(ergebnis[slug])) if vorher > len(ergebnis[slug]) else '')
     return ergebnis
 
@@ -2308,6 +2363,60 @@ def linien_verlauf_einsetzen(erg, ausgabe):
     return n
 
 
+KORREKTUR = {}    # 3.10 (Fassung 71): Name → (lon, lat) – in der Verwaltung gesetzt (Verbund & Tarife → „Lage von Haltestellen“)
+
+
+def korrektur_laden(a):
+    """3.10: Lage von Haltestellen aus der Verwaltung (halte-korrektur.json neben den Regeln). Gilt für Haltestellenseiten,
+    Schülerverkehr und E-Fahrten; neue Namen (z. B. „Sibbesse, Schule“) kommen als zusätzliche Halte dazu."""
+    quelle = getattr(a, 'korrektur', '') or ''
+    if not quelle and a.regeln and re.search(r'linien-regeln\.json$', a.regeln):
+        quelle = re.sub(r'linien-regeln\.json$', 'halte-korrektur.json', re.sub(r'/_admin/+(?=_data/)', '/', a.regeln))
+    if not quelle:
+        return 0
+    try:
+        if re.match(r'^https?://', quelle):
+            req = urllib.request.Request(quelle, headers={'User-Agent': 'GoeBUS-Liniennetz/' + VERSION})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.loads(r.read().decode('utf-8'))
+        else:
+            d = json.load(open(quelle, encoding='utf-8'))
+    except Exception as ex:
+        if '404' not in str(ex):
+            log('Lage von Haltestellen: nicht geladen –', ex)
+        return 0
+    for x in (d.get('halte') or []) if isinstance(d, dict) else []:
+        try:
+            n, lon, lat = str(x['name']).strip(), float(x['lon']), float(x['lat'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if n and 47 < lat < 56 and 5 < lon < 16:
+            KORREKTUR[n] = (lon, lat)
+    if KORREKTUR:
+        log('Lage von Haltestellen: %d aus der Verwaltung' % len(KORREKTUR))
+    return len(KORREKTUR)
+
+
+def _nah(lon1, lat1, lon2, lat2, m=5000):
+    return math.hypot((lon1 - lon2) * 111320 * math.cos(math.radians((lat1 + lat2) / 2)), (lat1 - lat2) * 110570) <= m
+
+
+def halte_korrigieren(liste):
+    """3.10: (Name, lon, lat)-Liste mit der Lage aus der Verwaltung – gleiche Namen im Umkreis von 5 km bekommen die neue Lage,
+    unbekannte Namen kommen vorn dazu"""
+    if not KORREKTUR:
+        return list(liste)
+    out, gesehen = [], set()
+    for n, lon, lat in liste:
+        k = KORREKTUR.get(n)
+        if k and _nah(lon, lat, k[0], k[1]):
+            out.append((n, k[0], k[1]))
+            gesehen.add(n)
+        else:
+            out.append((n, lon, lat))
+    return [(n, k[0], k[1]) for n, k in KORREKTUR.items() if n not in gesehen] + out
+
+
 def schul_lauf(a):
     """3.7 (Fassung 67): Schülerverkehr – siehe schulverkehr.py. → Zahlen für stand.json"""
     quelle = a.schulverkehr
@@ -2320,7 +2429,7 @@ def schul_lauf(a):
     eintraege = SV.quellen_laden(quelle, log)
     if not eintraege:
         return {'plaene': 0}
-    halte = list(SCHUL_HALTE) + osm_halte(a.osm_halte)
+    halte = halte_korrigieren(SCHUL_HALTE) + osm_halte(a.osm_halte)   # 3.10: Lage aus der Verwaltung
     log('Schülerverkehr: %d Fahrpläne, %d Haltestellen zum Verorten (davon %d aus OpenStreetMap)' % (len(eintraege), len(halte), len(halte) - len(SCHUL_HALTE)))
     ende = time.time() + 60 * float(os.environ.get('GOEBUS_SCHUL_MINUTEN', '') or '8')
     if SKIZZE.get('cache') is None:
@@ -2361,8 +2470,8 @@ def ef_lauf(a):
         hl.folgen = dict(FOLGEN) if FOLGEN else {}
     else:
         hl = EF.HaltLinien.laden(os.path.join(a.ausgabe, 'haltestellen.json'))
-    erg = EF.efahrten(quellen, list(SCHUL_HALTE), a.ausgabe, skizze=sk, log=log, cache_pfad=os.path.join(a.ausgabe, 'efahrten-cache.json'), ende=ende,
-                      halte_extra={'vsn': list(EF_HALTE)}, halt_linien=hl)
+    erg = EF.efahrten(quellen, halte_korrigieren(SCHUL_HALTE), a.ausgabe, skizze=sk, log=log, cache_pfad=os.path.join(a.ausgabe, 'efahrten-cache.json'), ende=ende,
+                      halte_extra={'vsn': halte_korrigieren(EF_HALTE)}, halt_linien=hl)
     erg['skript'] = VERSION
     with open(os.path.join(a.ausgabe, 'efahrten.json'), 'w', encoding='utf-8') as fh:
         json.dump(erg, fh, ensure_ascii=False, separators=(',', ':'))
@@ -2400,8 +2509,13 @@ def main():
     ap.add_argument('--osm-halte', default=os.path.join(HIER, 'osm', 'halte.geojsonseq'), help='3.7: Haltestellen und Orte aus OpenStreetMap (osmium export) für den Schülerverkehr')
     ap.add_argument('--efahrten', default=os.environ.get('GOEBUS_EFAHRTEN', ''), help='3.8: Liste der Zusatzfahrpläne (E-Fahrten); Vorgabe: neben den Regeln')
     ap.add_argument('--schulverkehr', default=os.environ.get('GOEBUS_SCHULVERKEHR', ''), help='3.7: Liste der Schülerverkehr-Fahrpläne (Adresse oder Datei); Vorgabe: neben den Regeln')
+    ap.add_argument('--korrektur', default=os.environ.get('GOEBUS_KORREKTUR', ''), help='3.10: Lage von Haltestellen aus der Verwaltung; Vorgabe: neben den Regeln')
     ap.add_argument('--regeln', default=os.environ.get('GOEBUS_REGELN', ''), help='Regeln der Website (ersetzte Linien), Adresse oder Datei; Vorgabe: Umgebungsvariable GOEBUS_REGELN')
     a = ap.parse_args()
+    try:
+        korrektur_laden(a)    # 3.10 (Fassung 71)
+    except Exception as ex:
+        log('Lage von Haltestellen:', ex)
 
     T0 = time.time()
     dauer = {}    # 2.4 (Fassung 48): Laufzeit je Abschnitt in Sekunden – die Verwaltung warnt bei langen Läufen
@@ -2587,6 +2701,7 @@ def main():
         stand['quellen'] = json.load(open(os.environ['GOEBUS_QUELLEN'], encoding='utf-8')) if os.environ.get('GOEBUS_QUELLEN') and os.path.exists(os.environ['GOEBUS_QUELLEN']) else []
     except (ValueError, OSError):
         stand['quellen'] = []
+    stand['wochenende'] = {'tage': WOCHE['tage'], 'nur': sum(1 for v in WOCHE['je'].values() if not v[0] and (v[1] or v[2]))}    # 3.10 (Fassung 71)
     stand['schultage'] = {'ferientag': SCHULE['tag'], 'nur': sum(1 for v in SCHULE['je'].values() if v[0] and not v[1])}    # 3.4 (Fassung 64)
     stand['skizze_router'] = {'eigen': bool(re.match(r'^https?://(?:127\.0\.0\.1|localhost)[:/]', SKIZZE_URL or '')), 'profil': os.environ.get('GOEBUS_SKIZZE_PROFIL', ''), 'anfragen': dict(SKIZZE_ZAHL), 'fehler': SKIZZE.get('router_fehler', '')}    # 3.2 (Fassung 61)
     if archiv:
@@ -2624,6 +2739,9 @@ def main():
                 xs, ys = [p[0] for p in h['p']], [p[1] for p in h['p']]
                 e = {'name': n, 'lon': round(sum(xs) / len(xs), 5), 'lat': round(sum(ys) / len(ys), 5),
                      'linien': [[r, k] for r, k in sorted(h['l'], key=lambda x: (x[1], len(x[0]), x[0]))]}
+                kk = KORREKTUR.get(n)
+                if kk and _nah(e['lon'], e['lat'], kk[0], kk[1]):    # 3.10: Lage aus der Verwaltung
+                    e['lon'], e['lat'], e['korrigiert'] = round(kk[0], 6), round(kk[1], 6), 1
                 if zt.get(n):
                     e['tag'] = [len(zt[n]), uhr(min(zt[n])), uhr(max(zt[n])), {r: c for r, c in sorted(jl[n].items(), key=lambda x: (len(x[0]), x[0])) if c > 0},
                                 {r: linie_zeiten(ms, uhr) for r, ms in sorted(lz[n].items(), key=lambda x: (len(x[0]), x[0])) if ms},   # 2.7: [erste, letzte, Takt]
@@ -2631,6 +2749,32 @@ def main():
                 if len(st.get(n, {})) >= 2:    # 2.7: Steigplan, wenn die Haltestelle mehrere Steige mit Bezeichnung hat
                     e['steige'] = {c: sorted(rs, key=lambda x: (len(x), x)) for c, rs in sorted(st[n].items(), key=lambda x: (len(x[0]), x[0])) if rs}
                 hl.append(e)
+            # 3.10 (Fassung 71): Haltestellen, die in den Fahrplandaten deutlich anders liegen als die gleichnamige Haltestelle in
+            # OpenStreetMap (80–600 m) – Vorschläge für die Verwaltung („Lage von Haltestellen“), nichts wird selbst verschoben
+            try:
+                osm_je = defaultdict(list)
+                for on, olon, olat in osm_halte(a.osm_halte):
+                    osm_je[on].append((olon, olat))
+                abw = []
+                for n, h in HALTESTELLEN.items():
+                    if n in KORREKTUR or n not in osm_je:
+                        continue
+                    best = None
+                    for olon, olat in osm_je[n]:
+                        d = min(math.hypot((p[0] - olon) * 111320 * math.cos(math.radians(olat)), (p[1] - olat) * 110570) for p in h['p'])
+                        if best is None or d < best[0]:
+                            best = (d, olon, olat)
+                    if best and 80 <= best[0] <= 600:
+                        xs, ys = [p[0] for p in h['p']], [p[1] for p in h['p']]
+                        abw.append({'name': n, 'lat': round(sum(ys) / len(ys), 6), 'lon': round(sum(xs) / len(xs), 6), 'osm_lat': round(best[2], 6), 'osm_lon': round(best[1], 6),
+                                    'm': int(best[0]), 'linien': sorted({r for r, _ in h['l']}, key=lambda x: (len(x), x))[:8]})
+                abw.sort(key=lambda x: -x['m'])
+                with open(os.path.join(a.ausgabe, 'halte-abweichungen.json'), 'w', encoding='utf-8') as fh:
+                    json.dump({'erzeugt': stand['erzeugt'], 'version': VERSION, 'halte': abw[:400]}, fh, ensure_ascii=False, separators=(',', ':'))
+                stand['halte_abweichungen'] = len(abw)
+                log('%d Haltestellen liegen 80–600 m neben der gleichnamigen in OpenStreetMap → halte-abweichungen.json' % len(abw))
+            except Exception as ex:
+                log('Abweichungen der Haltestellen nicht ermittelt:', ex)
             with open(os.path.join(a.ausgabe, 'haltestellen.json'), 'w', encoding='utf-8') as fh:
                 json.dump({'erzeugt': stand['erzeugt'], 'version': VERSION, 'attribution': 'Fahrplandaten: DELFI e.V. über GTFS.DE (CC BY 4.0)',
                            'stichtag': TAGESFAHRTEN.get('stichtag', ''), 'netze': {v['kurz']: v['slug'] for v in verbuende}, 'haltestellen': hl}, fh, ensure_ascii=False, separators=(',', ':'))

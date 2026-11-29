@@ -29,6 +29,15 @@ Von da an läuft alles automatisch:
 
 **Optional:** Wer das Abholen unabhängig von Besuchern möchte, lässt einen kostenlosen Dienst wie cron-job.org einmal pro Woche diese Adresse aufrufen: `https://www.goebus.de/verbund-tarife/abgleich.php`.
 
+## Neu in Fassung 70 (liniennetz.py 3.9, efahrten.py 1.1, schulverkehr.py 1.3)
+
+- **Hochladen:** `liniennetz.py`, `efahrten.py`, `schulverkehr.py` und `README.md`. Der Workflow bleibt wie in Fassung 69.
+- **E-Fahrten nach Linien (efahrten.py 1.1):** Jede Fahrt wird über ihre Halte einer Linie zugeordnet – Haltestellen mit ihren Linien (`daten/haltestellen.json`) und die Reihenfolge der Linienverläufe (`daten/linienfolgen.json`). Die SVHI-Liste und die GöVB-Pläne stehen dadurch je Linie statt „morgens“/„mittags“. Bei Plänen mit zwei Linien (31/32) entscheidet bei bloßem „E“ der besser passende Verlauf (`linie_ermittelt`). Was keiner Linie eindeutig gehört, steht unter „E-Fahrten über mehrere Linien“. Kennungen: `svhi-8`, `goevb-31`, `svhi-ohne`.
+- **Fehler behoben:** Halte der RVHI und der SVHI wurden auch unter den Göttinger Haltestellen gesucht („Neuer Friedhof“, „Hasenwinkel“ der Linie 601 in Alfeld landeten in Göttingen). Jetzt sucht jeder Verbund nur in seinem Gebiet; Halte ohne eigene Lage erben den Ort der Linie.
+- **Schülerverkehr (schulverkehr.py 1.3):** Hat ein Eintrag eigene Fahrtdaten aus der Verwaltung (`daten` in `schulverkehr-quellen.json`), wird nichts abgerufen: Halte verorten, Wege über die Straßen, Unternehmen je Fahrt (umbenannt über `alias`), Halte umbenannt über `halt_alias`. Rückfahrten, für die nur die Abfahrt an der Schule bekannt ist (`abfahrten_nach_wochentag`), entstehen aus der umgekehrten Hinfahrt; fehlende Zeiten rechnet `zeiten_schaetzen()` aus den Abständen der Hinfahrt oder der Entfernung (rund 30 km/h, Haltezeit) – in den Daten als drittes Feld `"ca"`.
+- **Halte in Salzgitter:** Die Fahrplandaten (VRB) schreiben „SZ-Lebenstedt, Rathaus“; eigene Fahrtdaten behalten deshalb „SZ-…“ (vorher „Salzgitter-…“, und nichts wurde gefunden). Die Umbenennung von Halten (`halt_alias`) achtet nicht auf Groß-/Kleinschreibung, Kommas und Schrägstriche.
+- **Linie 642 (liniennetz.py 3.9):** Einträge „Linie NNN“ bekommen den Verlauf der Linie aus `rvhi_linien.json` bzw. `svhi_rvhi_linien.json` (`verlauf: "linie"`), auch wenn der Fahrplan keine Fahrten liefert.
+
 ## Neu in Fassung 69 (liniennetz.py 3.8, efahrten.py 1.0)
 
 - **Hochladen:** `liniennetz.py`, `efahrten.py` (neu), `schulverkehr.py` (1.2), `.github/workflows/liniennetz.yml` und `README.md`.

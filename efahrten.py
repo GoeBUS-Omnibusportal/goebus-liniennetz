@@ -27,7 +27,7 @@ import urllib.request
 
 import schulverkehr as S
 
-VERSION = '1.0'
+VERSION = '1.1'   # Fassung 70: Haltestellen je Verbund, Linien-Zuordnung über die Haltestellen, Einträge je Linie
 UA = 'GoeBUS-EFahrten/' + VERSION + ' (+https://www.goebus.de)'
 VERBUND_NAME = {'rosa': 'ROSA', 'rvhi': 'RVHI', 'vsn': 'VSN'}
 MONATE = {'januar': 1, 'februar': 2, 'märz': 3, 'maerz': 3, 'april': 4, 'mai': 5, 'juni': 6, 'juli': 7, 'august': 8, 'september': 9,
@@ -524,7 +524,7 @@ def suchname(n, ort=''):
 def ort_der_fahrt(f, vorgabe):
     if vorgabe:
         return vorgabe
-    for n, _ in f['halte']:
+    for n, *_ in f['halte']:
         if n.startswith('Hildesheim') or n in ('ZOB', 'PvH', 'PVH', 'Bohlweg', 'Dammtor') or n.split(' ')[0] in STADTTEILE_HI:
             return 'Hildesheim'
     m = re.match(r'^([A-ZÄÖÜ][\wäöüß-]+)\s*/', f['halte'][0][0])
@@ -534,8 +534,17 @@ def ort_der_fahrt(f, vorgabe):
 def verorten(fahrten, index, ort):
     """wie beim Schülerverkehr, mit Suchnamen (Abkürzungen der Listen ausgeschrieben); je Ort eine Gruppe"""
     gruppen = {}
+    # 1.1: Fahrten derselben Linie ohne eigenen Ort erben den Ort der übrigen („Gymnasium - … - Hasenwinkel“ der Linie 601 → Alfeld)
+    je_linie = {}
     for f in fahrten:
-        gruppen.setdefault(ort_der_fahrt(f, ort), []).append(f)
+        o = ort_der_fahrt(f, ort)
+        if o and f.get('linie'):
+            je_linie.setdefault(f['linie'], []).append(o)
+    for f in fahrten:
+        o = ort_der_fahrt(f, ort)
+        if not o and je_linie.get(f.get('linie')):
+            o = max(set(je_linie[f['linie']]), key=je_linie[f['linie']].count)
+        gruppen.setdefault(o, []).append(f)
     for o, fs in gruppen.items():
         kopie = [{'halte': [[suchname(h[0], o), h[1]] for h in f['halte']]} for f in fs]
         S.verorten(kopie, index, o)
@@ -586,7 +595,7 @@ def plaene_aus(q, art, erg, link):
         for blk, titel in (('morgens', 'E-Fahrten morgens'), ('mittags', 'E-Fahrten mittags und nachmittags')):
             x = [f for f in fs if f.get('block') == blk]
             if x:
-                out.append(_plan(q, '%s-%s' % (basis, blk), titel, 'E', x, link, ga, extra={'stand': erg.get('stand', ''), 'ort': 'Hildesheim'}))
+                out.append(_plan(q, '%s-%s' % (basis, blk), titel, 'E', x, link, ga, extra={'stand': erg.get('stand', ''), 'ort': 'Hildesheim', 'art': 'svhi'}))
     elif art == 'wagenplan':
         je = {}
         for f in fs:
@@ -605,11 +614,137 @@ def plaene_aus(q, art, erg, link):
         li = '/'.join(erg.get('linien') or []) or (q.get('linie') or '')
         if fs:
             out.append(_plan(q, '%s-%s' % (basis, re.sub(r'\W+', '_', li or 'x')), 'Linie ' + li if li else (q.get('titel') or 'E-Wagen'), li or 'E', fs, link, ga,
-                             extra={'linie': li, 'ort': q.get('ort', '')}))
+                             extra={'linie': li, 'ort': q.get('ort', ''), 'art': 'matrix', 'linien': list(erg.get('linien') or [])}))
     return out
 
 
-def efahrten(quellen, halte, ausgabe, skizze=None, log=print, cache_pfad=None, holen_fn=None, woerter_fn=None, ende=None, heute=None):
+NETZ_NAME = {'rosa': 'ROSA', 'rvhi': 'RVHI', 'vsn': 'VSN'}
+
+
+class HaltLinien:
+    """1.1: welche Linien an einer Stelle halten – aus daten/haltestellen.json des Laufs (Name, Lage, [[Linie, Netz]])"""
+    def __init__(self, eintraege):
+        self.gitter = {}
+        for e in eintraege or []:
+            try:
+                lon, lat = float(e['lon']), float(e['lat'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            je = {}
+            for x in e.get('linien') or []:
+                if isinstance(x, (list, tuple)) and len(x) >= 2:
+                    je.setdefault(str(x[1]), set()).add(str(x[0]))
+            if je:
+                self.gitter.setdefault((int(lon / 0.003), int(lat / 0.002)), []).append((lon, lat, je))
+
+    @classmethod
+    def laden(cls, pfad, folgen_pfad=None):
+        try:
+            h = cls(json.load(open(pfad, encoding='utf-8')).get('haltestellen') or [])
+        except (OSError, ValueError, AttributeError):
+            h = cls([])
+        h.folgen = {}
+        try:     # linienfolgen.json: Netz → Linie → Halte in Reihenfolge
+            h.folgen = json.load(open(folgen_pfad or os.path.join(os.path.dirname(pfad), 'linienfolgen.json'), encoding='utf-8')).get('netze') or {}
+        except (OSError, ValueError, AttributeError):
+            pass
+        return h
+
+    def an(self, lon, lat, netz, max_m=220):
+        gx, gy = int(lon / 0.003), int(lat / 0.002)
+        best, bd = set(), max_m / 1000.0
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for x, y, je in self.gitter.get((gx + dx, gy + dy), []):
+                    d = S._km((lon, lat), (x, y))
+                    if d <= bd and netz in je:
+                        best, bd = je[netz], d
+        return best
+
+
+def _folge_punkte(f, folge):
+    """Wie gut passt die Reihenfolge der Halte zur Linienfolge (Göttingen: 31 und 32, 71 und 72 sind dieselbe Strecke in
+    Gegenrichtung)? → Anzahl aufeinanderfolgender Halte, die auch in der Linie in dieser Richtung folgen"""
+    if not folge:
+        return 0
+    pos = {}
+    for i, n in enumerate(folge):
+        pos.setdefault(' '.join(S.norm(n)), i)
+    p = [pos.get(' '.join(S.norm(suchname(h[0])))) for h in f['halte']]
+    p = [x for x in p if x is not None]
+    return sum(1 for a, b in zip(p, p[1:]) if b > a) - sum(1 for a, b in zip(p, p[1:]) if b < a)
+
+
+def linie_finden(f, verbund, hl, erlaubt=None, folgen=None):
+    """1.1: Linie einer Fahrt aus den Linien, die an ihren (genau verorteten) Halten halten. '' = nicht eindeutig.
+    erlaubt: nur diese Linien (GöVB-Spalte „E“ im Fahrplan 31/32 → 31 oder 32 – dann immer eine von beiden, nach Halten und
+    Reihenfolge, bei Gleichstand die erste)."""
+    netz = NETZ_NAME.get(verbund, verbund.upper())
+    from collections import Counter
+    zahl, n = Counter(), 0
+    for l in f.get('lage') or []:
+        if not l or l[2] == 'ort':
+            continue
+        n += 1
+        for r in hl.an(l[0], l[1], netz):
+            if (erlaubt is None and not re.match(r'^N\d', r)) or (erlaubt and r in erlaubt):    # Nachtlinien fahren keine E-Wagen
+                zahl[r] += 1
+    if erlaubt and not zahl:
+        return sorted(erlaubt, key=lambda r: (len(r), r))[0] if len(erlaubt) == 1 else ''
+    if not zahl or n < 2:
+        return ''
+    best = max(zahl.values())
+    if not erlaubt and best < max(2, 0.5 * n):
+        return ''
+    kand = sorted([r for r, c in zahl.items() if c >= best - (1 if erlaubt else 0)], key=lambda r: (len(r), r))
+    if len(kand) > 1:
+        fo = (folgen or {}).get(netz) or {}
+        ls = [l for l in (f.get('lage') or []) if l and l[2] != 'ort']
+        ende = lambda r: sum(1 for l in (ls[:1] + ls[-1:]) if r in hl.an(l[0], l[1], netz))    # fährt die Linie Anfang und Ende an?
+        pkt = {r: (zahl[r], ende(r), _folge_punkte(f, fo.get(r))) for r in kand}
+        oben = max(pkt.values())
+        kand = [r for r in kand if pkt[r] == oben]
+        if len(kand) > 1 and not erlaubt:
+            return ''
+    return kand[0]
+
+
+def nach_linien_teilen(p, hl):
+    """1.1: Einträge der SVHI-Liste und der GöVB-Linienfahrpläne je Linie (wie überall im Liniennetz) → Liste von Einträgen"""
+    if p.get('art') not in ('svhi', 'matrix'):
+        return [p]
+    erlaubt = None
+    if p.get('art') == 'matrix' and p.get('linien'):
+        erlaubt = set(p['linien'])
+    for f in p['fahrten']:
+        li = str(f.get('linie') or '')
+        if p['art'] == 'matrix' and li and '/' not in li:
+            continue                                   # „E22“: Linie steht im Fahrplan
+        gef = linie_finden(f, p['verbund'], hl, erlaubt, getattr(hl, 'folgen', None))
+        if gef:
+            f['linie'] = gef
+            f['linie_ermittelt'] = True                 # nach den Haltestellen zugeordnet, nicht im Fahrplan vermerkt
+        elif p['art'] == 'svhi':
+            f['linie'] = ''
+    je = {}
+    for f in p['fahrten']:
+        je.setdefault(str(f.get('linie') or ''), []).append(f)
+    if len(je) == 1 and p['art'] == 'matrix' and '/' in next(iter(je)):
+        return [p]
+    out = []
+    for li, fs in sorted(je.items(), key=lambda kv: (kv[0] == '', '/' in kv[0], len(kv[0]), kv[0])):
+        q = dict(p)
+        q['fahrten'] = fs
+        q['id'] = '%s-%s' % (re.sub(r'-(morgens|mittags)$', '', str(p['id'])).rsplit('-', 1)[0] if p['art'] == 'matrix' else re.sub(r'-(morgens|mittags)$', '', str(p['id'])),
+                             re.sub(r'\W+', '_', li) if li else 'ohne')
+        q['linie'] = li
+        q['kurz'] = li or 'E'
+        q['titel'] = ('Linie ' + li) if li else 'E-Fahrten über mehrere Linien'
+        out.append(q)
+    return out
+
+
+def efahrten(quellen, halte, ausgabe, skizze=None, log=print, cache_pfad=None, holen_fn=None, woerter_fn=None, ende=None, heute=None, halte_extra=None, halt_linien=None):
     """quellen: [{id, titel, url, seite, art, verbund, betreiber, ort, aktiv}] (Verwaltung) → Inhalt von daten/efahrten.json"""
     holen_fn = holen_fn or holen
     woerter_fn = woerter_fn or woerter
@@ -621,6 +756,9 @@ def efahrten(quellen, halte, ausgabe, skizze=None, log=print, cache_pfad=None, h
         except (ValueError, OSError):
             cache = {}
     index = S.HalteIndex(halte)
+    # 1.1: Haltestellen um Göttingen nur für Einträge der VSN („Gymnasium“, „Hasenwinkel“ der RVHI-Linie 601 in Alfeld lagen sonst in Göttingen)
+    indizes = {v: S.HalteIndex(list(halte) + list(x)) for v, x in (halte_extra or {}).items() if x}
+    hl = halt_linien if halt_linien is not None else HaltLinien([])
     tmp = tempfile.mkdtemp(prefix='goebus-efahrten-')
     plaene, quellen_info, neu_cache = [], [], {}
 
@@ -705,13 +843,24 @@ def efahrten(quellen, halte, ausgabe, skizze=None, log=print, cache_pfad=None, h
             p['status'] = st
         plaene += x
         quellen_info.append(info)
-    # Verorten und Wege
-    feats = []
+    # Verorten, Linien zuordnen, Wege
     for p in plaene:
         for f in p['fahrten']:
             f['halte'] = [h for h in f['halte'] if S.ist_name(h[0])]
         p['fahrten'] = [f for f in p['fahrten'] if len(f['halte']) >= 2]
-        verorten(p['fahrten'], index, p.get('ort', '') if p.get('gruppe') != 'e' or p.get('ort') else '')
+        verorten(p['fahrten'], indizes.get(p.get('verbund'), index), p.get('ort', '') if p.get('gruppe') != 'e' or p.get('ort') else '')
+    geteilt, je_id = [], {}
+    for q in (q for p in plaene for q in nach_linien_teilen(p, hl)):
+        if q['id'] in je_id:      # SVHI morgens und mittags: dieselbe Linie → ein Eintrag
+            je_id[q['id']]['fahrten'] += q['fahrten']
+            continue
+        je_id[q['id']] = q
+        geteilt.append(q)
+    plaene = geteilt
+    for p in plaene:
+        p.pop('art', None); p.pop('linien', None)
+    feats = []
+    for p in plaene:
         linien, alle_gerade, muster, zu = [], True, {}, []
         for fi, f in enumerate(p['fahrten']):
             pts = [(l[0], l[1]) for l in (f.get('lage') or []) if l]

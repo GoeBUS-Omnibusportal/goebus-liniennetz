@@ -43,7 +43,7 @@ import urllib.request
 import zipfile
 from collections import Counter, defaultdict
 
-VERSION = '3.8'
+VERSION = '3.9'
 
 # 3.1 (Fassung 60): IPv4 zuerst – auf den GitHub-Rechnern scheiterten Verbindungen über IPv6 („Network is unreachable“ bei Overpass)
 import socket as _socket
@@ -2272,6 +2272,42 @@ def osm_halte(pfad):
     return out
 
 
+def linien_verlauf_einsetzen(erg, ausgabe):
+    """3.9 (Fassung 70): Einträge, die eine Linie sind („Linie 642“ – Grundschule Delligsen, Oberschule Duingen), bekommen den Verlauf
+    dieser Linie aus dem Liniennetz der RVHI (sonst ROSA) – auch wenn sich der Fahrplan nicht auslesen ließ. → Anzahl"""
+    netze = {}
+    for datei, slug in (('rvhi_linien.json', 'rvhi'), ('svhi_rvhi_linien.json', 'rosa')):
+        try:
+            netze[slug] = json.load(open(os.path.join(ausgabe, datei), encoding='utf-8')).get('features') or []
+        except (OSError, ValueError, AttributeError):
+            netze[slug] = []
+    mit = {str((f.get('properties') or {}).get('id')) for f in erg.get('features') or []}
+    n = 0
+    for p in erg.get('plaene') or []:
+        m = re.search(r'\bLinie\s*(\d{2,4})\b', '%s %s' % (p.get('beschreibung', ''), p.get('schule', '')))
+        nr = str(p.get('linie') or (m.group(1) if m else ''))
+        if not nr:
+            continue
+        p['linie'] = nr
+        for slug in ('rvhi', 'rosa'):
+            f = next((f for f in netze[slug] if str((f.get('properties') or {}).get('ref')) == nr and (f.get('geometry') or {}).get('type') in ('LineString', 'MultiLineString')), None)
+            if not f:
+                continue
+            p['linie_netz'] = slug
+            if str(p.get('id')) in mit:
+                break
+            g = f['geometry']
+            coords = g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]
+            erg.setdefault('features', []).append({'type': 'Feature', 'geometry': {'type': 'MultiLineString', 'coordinates': coords},
+                                                   'properties': {'ref': str(p.get('id')), 'id': p.get('id'), 'name': p.get('schule', ''), 'schule': p.get('schule', ''), 'ort': p.get('ort', ''),
+                                                                  'verlauf': 'linie', 'linie': nr, 'netz': slug, 'fahrten': []}})
+            n += 1
+            break
+    if n:
+        log('Schülerverkehr: %d Linienverläufe aus dem Liniennetz eingesetzt' % n)
+    return n
+
+
 def schul_lauf(a):
     """3.7 (Fassung 67): Schülerverkehr – siehe schulverkehr.py. → Zahlen für stand.json"""
     quelle = a.schulverkehr
@@ -2294,6 +2330,7 @@ def schul_lauf(a):
             SKIZZE['cache'] = {}
     sk = (lambda pts: skizze_teil([tuple(p) for p in pts], SKIZZE['cache'], ende)) if SKIZZE.get('an') else None
     erg = SV.schulverkehr(eintraege, halte, a.ausgabe, skizze=sk, log=log, cache_pfad=os.path.join(a.ausgabe, 'schulverkehr-cache.json'), ende=ende)
+    linien_verlauf_einsetzen(erg, a.ausgabe)
     erg['skript'] = VERSION
     with open(os.path.join(a.ausgabe, 'schulverkehr_hi.json'), 'w', encoding='utf-8') as fh:
         json.dump(erg, fh, ensure_ascii=False, separators=(',', ':'))
@@ -2310,7 +2347,6 @@ def ef_lauf(a):
     if not quellen:
         quellen = EF_VORGABE
         log('E-Fahrten: keine Liste aus der Verwaltung – Vorgabe (SVHI, RVHI, GöVB)')
-    halte = list(SCHUL_HALTE) + list(EF_HALTE)
     ende = time.time() + 60 * float(os.environ.get('GOEBUS_EF_MINUTEN', '') or '8')
     if SKIZZE.get('cache') is None:
         try:
@@ -2318,7 +2354,15 @@ def ef_lauf(a):
         except (ValueError, OSError):
             SKIZZE['cache'] = {}
     sk = (lambda pts: skizze_teil([tuple(p) for p in pts], SKIZZE['cache'], ende)) if SKIZZE.get('an') else None
-    erg = EF.efahrten(quellen, halte, a.ausgabe, skizze=sk, log=log, cache_pfad=os.path.join(a.ausgabe, 'efahrten-cache.json'), ende=ende)
+    # 3.9 (Fassung 70): Linien an den Haltestellen (aus diesem Lauf, sonst haltestellen.json des letzten) → E-Fahrten je Linie
+    if HALTESTELLEN:
+        hl = EF.HaltLinien([{'lon': sum(p[0] for p in h['p']) / len(h['p']), 'lat': sum(p[1] for p in h['p']) / len(h['p']), 'linien': [[r, k] for r, k in h['l']]}
+                            for h in HALTESTELLEN.values() if h.get('p')])
+        hl.folgen = dict(FOLGEN) if FOLGEN else {}
+    else:
+        hl = EF.HaltLinien.laden(os.path.join(a.ausgabe, 'haltestellen.json'))
+    erg = EF.efahrten(quellen, list(SCHUL_HALTE), a.ausgabe, skizze=sk, log=log, cache_pfad=os.path.join(a.ausgabe, 'efahrten-cache.json'), ende=ende,
+                      halte_extra={'vsn': list(EF_HALTE)}, halt_linien=hl)
     erg['skript'] = VERSION
     with open(os.path.join(a.ausgabe, 'efahrten.json'), 'w', encoding='utf-8') as fh:
         json.dump(erg, fh, ensure_ascii=False, separators=(',', ':'))

@@ -24,7 +24,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-VERSION = '1.2'   # Fassung 68: Uhrzeiten mit Komma (RVHI), Halte ohne eigene Zeit, Webseiten und Bilder (Texterkennung); 69: Linienfahrpläne der RVHI (beide Richtungen)
+VERSION = '1.3'   # Fassung 70: eigene Fahrtdaten (Verwaltung), geschätzte Zeiten; Fassung 68: Uhrzeiten mit Komma (RVHI), Halte ohne eigene Zeit, Webseiten und Bilder (Texterkennung); 69: Linienfahrpläne der RVHI (beide Richtungen)
 UA = 'GoeBUS-Schulverkehr/' + VERSION + ' (+https://www.goebus.de)'
 
 ZEIT_RX = re.compile(r'^(\d{1,2})[:.,](\d{2})(?:[*¹²³)]+|\s*Uhr)?$')
@@ -638,7 +638,7 @@ def _verorten(fahrten, index, ort, mitte):
             om = (sorted(x[2] for x in ko)[len(ko) // 2], sorted(x[3] for x in ko)[len(ko) // 2])
     for f in fahrten:
         lage = []
-        for name, _ in f['halte']:
+        for name, *_ in f['halte']:
             k = index.kandidaten(name, ort)
             weit = bool(k) and om is not None and all(_km((x[2], x[3]), om) > 20 for x in k[:40])    # 1.1: nur gleichnamige Halte anderswo
             if (not k or weit) and ort_tok and not set(norm(name)) & set(ort_tok):
@@ -727,6 +727,134 @@ def unternehmen_aus(eintrag, erg, f):
     return namen
 
 
+# ---------------------------------------------------------------- 1.3 (Fassung 70): eigene Fahrtdaten aus der Verwaltung
+
+def _wt(x):
+    x = re.sub(r'\s+', ' ', str(x or '')).strip()
+    return {'Mo, Di, Mi, Do, Fr': 'Mo–Fr', 'Montag bis Freitag': 'Mo–Fr'}.get(x, x)
+
+
+def daten_halt(h):
+    """{ort, haltestelle} (Sibbesse) oder {haltestelle: „Nettlingen/Park“} (Söhlde) → „Ort, Haltestelle“"""
+    if 'ort' in h:
+        n = ('%s, %s' % (h['ort'], h['haltestelle']) if h.get('haltestelle') else str(h['ort'] or '')).strip()
+    else:
+        n = re.sub(r'\s*/\s*', ', ', str(h.get('haltestelle') or '')).strip()
+    # „SZ-Lebenstedt (Rathaus)“ → „SZ-Lebenstedt, Rathaus“ – so heißen die Halte in den Fahrplandaten (VRB); „Salzgitter-…“ fand nichts
+    n = re.sub(r'^Salzgitter-(?=[A-ZÄÖÜ])', 'SZ-', n)
+    return re.sub(r'\s*\(([^)]*)\)', r', \1', n).strip(' ,')
+
+
+def daten_erg(d, e):
+    """Maschinenlesbarer Fahrplan (JSON aus der Verwaltung, zwei Formen: Grundschule Sibbesse, OBS Söhlde) → wie auslesen()"""
+    alias = e.get('alias') or {}
+    nenne = lambda u: (alias.get(u) or u or '').strip()
+    # „OBS Söhlde“ → „Söhlde, Schulzentrum“; Groß-/Kleinschreibung, Kommas und Leerzeichen egal („Söhlde Schule“ = „Söhlde, Schule“)
+    _hk = lambda n: re.sub(r'[\s,./]+', ' ', str(n or '')).strip().lower()
+    _ha = {_hk(k): v for k, v in (e.get('halt_alias') or {}).items()}
+    ha = lambda n: _ha.get(_hk(n), n)
+    daten_halt_a = lambda h: ha(daten_halt(h))
+    meta = d.get('meta') or {}
+    roh = [x for x in d.get('fahrten') or [] if isinstance(x, dict)]
+    out = []
+    for x in roh:
+        typ = str(x.get('typ') or '').lower()
+        richtung = 'rueck' if re.match(r'r(ü|ue)ck', typ) else ('hin' if re.match(r'(hin|abfahrt)', typ) else '')
+        tage = _wt(', '.join(x['verkehrstage']) if isinstance(x.get('verkehrstage'), list) else (x.get('verkehrstage') or meta.get('verkehrstage') or ''))
+        teile = [str(x.get('linie') or '').strip(), str(x.get('zeitfenster') or '').strip()]
+        if x.get('abfahrten_nach_wochentag'):
+            # Rückfahrten nur als Abfahrtszeiten je Wochentag (Fischer, Bus 1 Salzgitter): Halte der Hinfahrt rückwärts, Zeiten aus deren Abständen
+            start = str(x.get('startort') or '').strip()
+            start = ha(start)
+            hin = next((y for y in roh if y is not x and y.get('linie') == x.get('linie') and y.get('halte')), None)
+            if not hin or not start:
+                continue
+            hh = [(daten_halt_a(h), zeit_von(str(h.get('zeit') or ''))) for h in hin['halte']]
+            k = next((i for i, h in enumerate(hh) if h[0] == start), None)
+            if k is None or k < 1:
+                continue
+            weg = [hh[k]] + list(reversed(hh[:k]))
+            minuten = lambda z: int(z[:2]) * 60 + int(z[3:]) if z else None
+            je_zeit = {}
+            for tag, zs in (x['abfahrten_nach_wochentag'] or {}).items():
+                for z in zs or []:
+                    je_zeit.setdefault(zeit_von(z), []).append(tag)
+            for z0, tg in sorted(je_zeit.items()):
+                if not z0:
+                    continue
+                t, halte = minuten(z0), [[start, z0]]
+                for (n1, z1), (n2, z2) in zip(weg, weg[1:]):
+                    a, b = minuten(z1), minuten(z2)
+                    t += abs(a - b) if a is not None and b is not None else 3
+                    halte.append([n2, '%02d:%02d' % ((t // 60) % 24, t % 60), 'ca'])
+                out.append({'halte': halte, 'richtung': 'rueck', 'titel': ' · '.join(filter(None, [teile[0], 'Rückfahrt ' + z0])), 'tage': ', '.join(tg),
+                            'unternehmen': nenne(x.get('busunternehmen') or hin.get('busunternehmen')), 'linie_bus': teile[0], 'geschaetzt': True,
+                            'hinweis': 'Halte und Zeiten nach der Hinfahrt berechnet (rückwärts) – im Fahrplan stehen nur die Abfahrten an der Schule.'})
+            continue
+        halte = []
+        for h in x.get('halte') or []:
+            n = daten_halt_a(h)
+            if n:
+                halte.append([n, zeit_von(str(h.get('zeit') or ''))])
+        if len(halte) < 2:
+            continue
+        hinweise = [str(x.get('hinweis') or '').strip()]
+        hinweise += ['%s: im Fahrplan hervorgehoben' % daten_halt_a(h) for h in x.get('halte') or [] if h.get('hervorgehoben')]
+        hinweise += ['%s: %s' % (daten_halt_a(h), 'siehe Hinweis' if h.get('anmerkung') == '*' else h.get('anmerkung')) for h in x.get('halte') or [] if h.get('anmerkung')]
+        f = {'halte': halte, 'richtung': richtung, 'titel': ' · '.join(filter(None, [teile[0], teile[1], str(x.get('richtung') or '').strip()])),
+             'tage': tage, 'unternehmen': nenne(x.get('busunternehmen')), 'linie_bus': teile[0], 'zeitfenster': teile[1]}
+        hw = [h for h in hinweise if h]
+        if hw:
+            f['hinweis'] = ' · '.join(hw)
+        if any(not h[1] for h in halte):
+            f['schaetzen'] = True
+        out.append(f)
+    erg = {'art': 'daten', 'fahrten': out, 'herkunft': 'daten', 'woerter': 1}
+    if meta.get('schuljahr_fischer') or meta.get('schuljahr'):
+        erg['schuljahr'] = str(meta.get('schuljahr_fischer') or meta.get('schuljahr'))
+    return erg
+
+
+def zeiten_schaetzen(fahrten):
+    """Halte ohne Zeit (OBS Söhlde: Rückfahrten nur mit der Abfahrt an der Schule) → voraussichtliche Zeit, gekennzeichnet „ca“:
+    zuerst die Fahrzeit zwischen denselben Halten aus einer anderen Fahrt (gleich in welcher Richtung), sonst nach der Entfernung
+    (Luftlinie × 1,3 bei 30 km/h, mindestens 1 Minute, dazu ½ Minute Halt)."""
+    m = lambda z: int(z[:2]) * 60 + int(z[3:5])
+    k = lambda n: ' '.join(norm(re.sub(r'\bKl\.\s*', 'Klein ', re.sub(r'\bGr\.\s*', 'Groß ', n))))
+    paare = {}
+    for f in fahrten:
+        hs = [h for h in f['halte'] if h[1] and len(h) < 3]
+        for a, b in zip(hs, hs[1:]):
+            d = abs(m(b[1]) - m(a[1]))
+            if 0 < d < 40:
+                paare.setdefault(frozenset((k(a[0]), k(b[0]))), d)
+    n = 0
+    for f in fahrten:
+        if not f.get('schaetzen'):
+            continue
+        lage = f.get('lage') or [None] * len(f['halte'])
+        t = None
+        for i, h in enumerate(f['halte']):
+            if h[1] and len(h) < 3:
+                t = m(h[1])
+                continue
+            if t is None:
+                continue
+            a = f['halte'][i - 1]
+            d = paare.get(frozenset((k(a[0]), k(h[0]))))
+            if d is None:
+                if lage[i - 1] and lage[i]:
+                    d = max(1, round(_km(lage[i - 1], lage[i]) * 1.3 / 30 * 60 + 0.5))
+                else:
+                    d = 2
+            t += d
+            f['halte'][i] = [h[0], '%02d:%02d' % ((t // 60) % 24, t % 60), 'ca']
+            n += 1
+        f['geschaetzt'] = True
+        f.pop('schaetzen', None)
+    return n
+
+
 def schulverkehr(eintraege, halte, ausgabe, skizze=None, log=print, cache_pfad=None, holen_fn=None, woerter_fn=None, ende=None):
     """eintraege: Fahrpläne der Verwaltung [{id, schule, ort, zone, unternehmen, link, spiegel, schuljahr, stunde, beschreibung}]
     halte: [(Name, lon, lat)] der Fahrplandaten; skizze: Funktion(Punkte) → Weg über die Straßen ([] = gerade, None = keine Zeit)
@@ -748,7 +876,13 @@ def schulverkehr(eintraege, halte, ausgabe, skizze=None, log=print, cache_pfad=N
         p['unternehmen'] = [e['unternehmen']] if e.get('unternehmen') else []
         pdf = os.path.join(tmp, '%s.pdf' % re.sub(r'\W', '', str(e.get('id', 'x'))))
         ok, quelle = False, ''
-        for u in [x for x in (e.get('link'), e.get('spiegel')) if x]:
+        alt = cache.get(str(e.get('id')))
+        if isinstance(e.get('daten'), dict):      # 1.3: eigene Fahrtdaten aus der Verwaltung – nichts abrufen
+            erg = daten_erg(e['daten'], e)
+            p['abruf'] = 'daten'
+            if erg.get('schuljahr') and not p.get('schuljahr'):
+                p['schuljahr'] = erg['schuljahr']
+        for u in [x for x in (e.get('link'), e.get('spiegel')) if x and not isinstance(e.get('daten'), dict)]:
             try:
                 ok = holen_fn(u, pdf)
             except Exception as ex:
@@ -757,8 +891,9 @@ def schulverkehr(eintraege, halte, ausgabe, skizze=None, log=print, cache_pfad=N
             if ok:
                 quelle = u
                 break
-        alt = cache.get(str(e.get('id')))
-        if not ok:
+        if isinstance(e.get('daten'), dict):
+            pass
+        elif not ok:
             p['status'] = 'nicht_abrufbar' if e.get('link') else 'ohne_link'
             if not (alt and alt.get('link') == e.get('link') and alt.get('erg')):
                 plaene.append(p)
@@ -812,15 +947,18 @@ def schulverkehr(eintraege, halte, ausgabe, skizze=None, log=print, cache_pfad=N
         fahrten = [f for f in fahrten if len(f['halte']) >= 2 and fahrt_plausibel(f)]
         if oeff:
             p['oeffentlich'] = oeff
-        for n in unternehmen_aus(e, erg, {}):
-            if not any(gleiche_firma(n, x) for x in p['unternehmen']):
+        for n in unternehmen_aus(e, erg, {}) + [f.get('unternehmen') or '' for f in fahrten]:
+            if n and not any(gleiche_firma(n, x) for x in p['unternehmen']):
                 p['unternehmen'].append(n)
         verorten(fahrten, index, e.get('ort', ''))
+        zeiten_schaetzen(fahrten)    # 1.3
         p['fahrten'] = fahrten
         if erg.get('fehler'):
             p['status'], p['fehler'] = 'nicht_lesbar', erg['fehler']
         elif fahrten:
             p['status'] = 'ok' if p.get('abruf') != 'vorrat' else 'vorrat'
+            if p.get('abruf') == 'daten':
+                p['herkunft'] = 'daten'
         else:
             p['status'] = 'kein_text' if not erg.get('woerter') and p.get('abruf') != 'vorrat' else 'keine_fahrten'
         plaene.append(p)

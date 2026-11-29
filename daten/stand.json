@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29T16:33:28Z",
+ "erzeugt": "2026-11-29T17:43:17Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -123,21 +123,21 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 734,
+   "ms": 750,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 391,
+   "ms": 501,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
    "code": "000",
-   "ms": 10013,
+   "ms": 10012,
    "rolle": "reserve"
   },
   {
@@ -158,28 +158,28 @@
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 415,
+   "ms": 652,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 332,
+   "ms": 577,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 43,
+   "ms": 123,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1139
+   "ms": 1677
   }
  ],
  "wochenende": {
@@ -209,20 +209,20 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 51,
-  "fahrplandaten_auswerten": 334,
+  "fahrplandaten_laden": 21,
+  "fahrplandaten_auswerten": 328,
   "osm_auszug_lesen": 7,
   "verbuende": {
-   "vsn": 36,
-   "nvv": 64,
-   "vrb": 59,
+   "vsn": 38,
+   "nvv": 67,
+   "vrb": 60,
    "rosa": 24,
    "rvhi": 20,
-   "oeffis": 22
+   "oeffis": 23
   },
-  "schulverkehr": 44,
-  "efahrten": 61,
-  "gesamt": 723
+  "schulverkehr": 64,
+  "efahrten": 68,
+  "gesamt": 722
  },
  "osm_quelle": "vorrat",
  "osm_stand": "2026-11-29",

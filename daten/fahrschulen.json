@@ -1,11 +1,11 @@
 {
  "version": "1.1",
- "stand": "2026-11-29T11:26:49Z",
+ "stand": "2026-11-29T16:41:22Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
  "anzahl": 515,
- "mit_bus": 46,
+ "mit_bus": 47,
  "schulen": [
   {
    "id": "n1571201710",
@@ -289,6 +289,23 @@
    "bus": true,
    "beleg": "Theorieunterricht in 7 Tagen Automatik Führerschein LKW Führerschein Klasse C Busführerschein Klasse D LKW & Bus mit Bildungsgutschein Stapler",
    "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n14000185549",
+   "name": "Ingo Hofmann",
+   "web": "https://www.ingo22.de/StandorteOeffnungszeiten/Bockenem/index.php/",
+   "tel": "",
+   "mail": "",
+   "ort": "Bockenem",
+   "plz": "31167",
+   "strasse": "Judenstraße 5",
+   "lage": "52.00928,10.12887",
+   "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
+   "bus": true,
+   "beleg": "/ B96 / BE Klasse C1 / C1E / C / CE Klasse D1 / D1E / D / DE Klasse L / T MOFA Pr",
+   "azav": false,
    "grund": "",
    "pschein": false
   },
@@ -4646,22 +4663,6 @@
    "azav": false,
    "grund": "",
    "pschein": false
-  },
-  {
-   "id": "n14000185549",
-   "name": "Ingo Hofmann",
-   "web": "https://www.ingo22.de/StandorteOeffnungszeiten/Bockenem/index.php/",
-   "tel": "",
-   "mail": "",
-   "ort": "Bockenem",
-   "plz": "31167",
-   "strasse": "Judenstraße 5",
-   "lage": "52.00928,10.12887",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n14000250343",

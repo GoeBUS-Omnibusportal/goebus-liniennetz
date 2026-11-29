@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-11-29T11:19:31Z",
- "version": "3.9",
+ "erzeugt": "2026-11-29T16:33:28Z",
+ "version": "3.10",
  "hinweis": "Übersicht je Verbund: Linien, Betreiber, Verlauf (fahrplan = Linienweg aus den Fahrplandaten, osm = straßengenau aus OpenStreetMap, …+haltestellen = teilweise, haltestellen = Verbindung der Haltestellen).",
  "verbuende": {
   "vsn": {

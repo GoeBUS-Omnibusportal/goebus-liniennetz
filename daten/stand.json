@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-11-29T04:52:55Z",
- "version": "3.8",
+ "erzeugt": "2026-11-29T11:19:31Z",
+ "version": "3.9",
  "linienwege": false,
  "verbuende": {
   "vsn": {
@@ -89,20 +89,20 @@
   }
  },
  "schulverkehr": {
-  "plaene": 44,
-  "gelesen": 42,
-  "fahrten": 228,
-  "halte": 2193,
-  "verortet": 2183,
-  "skizziert": 42
+  "plaene": 45,
+  "gelesen": 45,
+  "fahrten": 290,
+  "halte": 2850,
+  "verortet": 2804,
+  "skizziert": 45
  },
  "efahrten": {
   "quellen": 4,
-  "plaene": 38,
+  "plaene": 52,
   "fahrten": 188,
   "halte": 1527,
-  "verortet": 1523,
-  "skizziert": 38,
+  "verortet": 1527,
+  "skizziert": 52,
   "je_verbund": {
    "rosa": 39,
    "rvhi": 50,
@@ -123,63 +123,63 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 609,
+   "ms": 558,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 507,
+   "ms": 496,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
    "code": "000",
-   "ms": 10012,
+   "ms": 10013,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
    "code": "000",
-   "ms": 10011,
+   "ms": 10013,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
    "code": "000",
-   "ms": 10011,
+   "ms": 10012,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 660,
+   "ms": 462,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 545,
+   "ms": 429,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 124,
+   "ms": 37,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1225
+   "ms": 716
   }
  ],
  "schultage": {
@@ -190,7 +190,7 @@
   "eigen": true,
   "profil": "Bus (Straßen vom 2026-11-23)",
   "anfragen": {
-   "lokal": 4009,
+   "lokal": 4055,
    "verworfen": 9,
    "abschnitt_lokal": 80,
    "oeffentlich": 9,
@@ -201,22 +201,24 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 12,
-  "fahrplandaten_auswerten": 191,
-  "osm_auszug_lesen": 4,
+  "fahrplandaten_laden": 13,
+  "fahrplandaten_auswerten": 257,
+  "osm_auszug_lesen": 6,
   "verbuende": {
-   "vsn": 25,
-   "nvv": 44,
-   "vrb": 36,
-   "rosa": 14,
-   "rvhi": 12,
-   "oeffis": 14
+   "vsn": 32,
+   "nvv": 55,
+   "vrb": 49,
+   "rosa": 21,
+   "rvhi": 19,
+   "oeffis": 19
   },
-  "schulverkehr": 51,
-  "efahrten": 25,
-  "gesamt": 428
+  "schulverkehr": 47,
+  "efahrten": 50,
+  "gesamt": 567
  },
- "osm_quelle": "geofabrik",
+ "osm_quelle": "vorrat",
+ "osm_stand": "2026-11-29",
+ "osm_planmaessig": true,
  "overpass": [
   "Geofabrik-Auszug (ohne Overpass)"
  ],

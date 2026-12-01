@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-30T05:01:10Z",
+ "erzeugt": "2026-12-01T05:55:49Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -20,12 +20,12 @@
   "nvv": {
    "datei": "nvv_linien.json",
    "linien": 433,
-   "liste_wege": 410,
-   "liste_neu": 2,
+   "liste_wege": 409,
+   "liste_neu": 3,
    "osm_verlauf": 169,
    "fahrplan_verlauf": 0,
    "verlauf_vorwoche": 0,
-   "aus_vorwoche": 3,
+   "aus_vorwoche": 2,
    "gleiche_nummer_entfernt": 11,
    "stadtbus_zugeordnet": 25,
    "gebiete": 0,
@@ -34,12 +34,12 @@
   "vrb": {
    "datei": "vrb_linien.json",
    "linien": 300,
-   "liste_wege": 289,
-   "liste_neu": 4,
+   "liste_wege": 288,
+   "liste_neu": 5,
    "osm_verlauf": 233,
    "fahrplan_verlauf": 0,
    "verlauf_vorwoche": 0,
-   "aus_vorwoche": 1,
+   "aus_vorwoche": 0,
    "gleiche_nummer_entfernt": 7,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
@@ -123,14 +123,14 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 694,
+   "ms": 488,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 561,
+   "ms": 382,
    "rolle": "ersatz"
   },
   {
@@ -158,37 +158,37 @@
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 1122,
+   "ms": 512,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 549,
+   "ms": 328,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 174,
+   "ms": 51,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1421
+   "ms": 583
   }
  ],
  "wochenende": {
   "tage": [
-   "2026-12-02",
-   "2026-12-05",
-   "2026-12-06"
+   "2026-12-09",
+   "2026-12-12",
+   "2026-12-13"
   ],
-  "nur": 42
+  "nur": 44
  },
  "schultage": {
   "ferientag": "",
@@ -198,7 +198,7 @@
   "eigen": true,
   "profil": "Bus (Straßen vom 2026-11-30)",
   "anfragen": {
-   "lokal": 4244,
+   "lokal": 4245,
    "verworfen": 23,
    "abschnitt_lokal": 243,
    "oeffentlich": 35,
@@ -209,20 +209,20 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 46,
-  "fahrplandaten_auswerten": 191,
-  "osm_auszug_lesen": 5,
+  "fahrplandaten_laden": 11,
+  "fahrplandaten_auswerten": 296,
+  "osm_auszug_lesen": 7,
   "verbuende": {
-   "vsn": 25,
-   "nvv": 83,
-   "vrb": 37,
-   "rosa": 16,
-   "rvhi": 13,
-   "oeffis": 15
+   "vsn": 35,
+   "nvv": 97,
+   "vrb": 53,
+   "rosa": 24,
+   "rvhi": 19,
+   "oeffis": 22
   },
-  "schulverkehr": 56,
-  "efahrten": 27,
-  "gesamt": 515
+  "schulverkehr": 42,
+  "efahrten": 22,
+  "gesamt": 627
  },
  "osm_quelle": "geofabrik",
  "overpass": [

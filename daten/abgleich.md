@@ -1,6 +1,6 @@
 # Abgleich der Liniennetze
 
-Erzeugt: 2026-11-30T05:01:10Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
+Erzeugt: 2026-12-01T05:55:49Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
 
 Overpass: Geofabrik-Auszug (ohne Overpass)
 
@@ -19,10 +19,10 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 ## NVV – 433 Linien
 
 - **Verlauf:** 0 Linienweg aus den Fahrplandaten, 62 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
-- **Ohne Betreiber in den Fahrplandaten:** 170, 23, 300, 882
+- **Ohne Betreiber in den Fahrplandaten:** 170, 23, 300, 516, 882
 - **Weniger als drei Halte:** 170, 519, 74
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Neu in den Fahrplandaten:** 516
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
@@ -31,10 +31,10 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 ## VRB – 300 Linien
 
 - **Verlauf:** 0 Linienweg aus den Fahrplandaten, 122 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
-- **Ohne Betreiber in den Fahrplandaten:** 300, 440, 460, 470
-- **Weniger als drei Halte:** 300, 440, 460, 470
+- **Ohne Betreiber in den Fahrplandaten:** 300, 440, 460, 470, 875
+- **Weniger als drei Halte:** 300, 440, 460, 470, 875
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Neu in den Fahrplandaten:** 875
 - **Nur in OpenStreetMap (network passt zum Verbund):** 166, 837, 166 - 1040
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine

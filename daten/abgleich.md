@@ -1,6 +1,6 @@
 # Abgleich der Liniennetze
 
-Erzeugt: 2026-12-05T12:31:47Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
+Erzeugt: 2026-12-06T12:23:18Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
 
 Overpass: Geofabrik-Auszug (ohne Overpass)
 
@@ -10,7 +10,7 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 - **Ohne Betreiber in den Fahrplandaten:** 800
 - **Weniger als drei Halte:** 800
 - **Gleiche Nummer, mehrere Betreiber:** 160 (Regionalbus Braunschweig, VSN-Direkt)
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 451, 452, 453, 454, 455, 460, 462, 463, 465, 470, 472
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
 - **Neu in den Fahrplandaten:** keine
 - **Nur in OpenStreetMap (network passt zum Verbund):** 455, 837
 - **Nur in der Linienübersicht des Verbunds:** keine
@@ -22,7 +22,7 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 - **Verlauf:** 0 Linienweg aus den Fahrplandaten, 62 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 170, 23, 300, 516, 882
 - **Weniger als drei Halte:** 170, 74
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 519
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
 - **Neu in den Fahrplandaten:** keine
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine

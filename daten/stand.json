@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-07T14:39:50Z",
+ "erzeugt": "2026-12-08T14:56:13Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -122,73 +122,73 @@
   {
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
-   "code": "206",
-   "ms": 954,
+   "code": "000",
+   "ms": 408,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 478,
+   "ms": 368,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
    "code": "000",
-   "ms": 10012,
+   "ms": 214,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
    "code": "500",
-   "ms": 1679,
+   "ms": 316,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
    "code": "500",
-   "ms": 494,
+   "ms": 335,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 872,
+   "ms": 336,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 668,
+   "ms": 340,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 101,
+   "ms": 61,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 856
+   "ms": 2710
   }
  ],
  "wochenende": {
   "tage": [
-   "2026-12-09",
-   "2026-12-12",
-   "2026-12-13"
+   "2026-12-16",
+   "2026-12-19",
+   "2026-12-20"
   ],
-  "nur": 47
+  "nur": 33
  },
  "schultage": {
   "ferientag": "",
@@ -209,22 +209,24 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 80,
-  "fahrplandaten_auswerten": 274,
-  "osm_auszug_lesen": 6,
+  "fahrplandaten_laden": 27,
+  "fahrplandaten_auswerten": 222,
+  "osm_auszug_lesen": 5,
   "verbuende": {
-   "vsn": 33,
-   "nvv": 99,
-   "vrb": 48,
-   "rosa": 21,
-   "rvhi": 17,
-   "oeffis": 19
+   "vsn": 27,
+   "nvv": 84,
+   "vrb": 40,
+   "rosa": 17,
+   "rvhi": 14,
+   "oeffis": 16
   },
-  "schulverkehr": 62,
-  "efahrten": 31,
-  "gesamt": 691
+  "schulverkehr": 43,
+  "efahrten": 17,
+  "gesamt": 514
  },
- "osm_quelle": "geofabrik",
+ "osm_quelle": "vorrat",
+ "osm_stand": "2026-12-07",
+ "osm_planmaessig": true,
  "overpass": [
   "Geofabrik-Auszug (ohne Overpass)"
  ],

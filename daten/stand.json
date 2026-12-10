@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-09T17:29:54Z",
+ "erzeugt": "2026-12-10T18:58:09Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -8,7 +8,7 @@
    "linien": 153,
    "liste_wege": 140,
    "liste_neu": 1,
-   "osm_verlauf": 124,
+   "osm_verlauf": 125,
    "fahrplan_verlauf": 0,
    "verlauf_vorwoche": 0,
    "aus_vorwoche": 11,
@@ -93,7 +93,7 @@
   "gelesen": 45,
   "fahrten": 290,
   "halte": 2850,
-  "verortet": 2804,
+  "verortet": 2801,
   "skizziert": 45
  },
  "efahrten": {
@@ -123,63 +123,63 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 546,
+   "ms": 760,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 298,
+   "ms": 509,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
-   "code": "502",
-   "ms": 463,
+   "code": "000",
+   "ms": 10011,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
    "code": "500",
-   "ms": 1030,
+   "ms": 1804,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
    "code": "500",
-   "ms": 333,
+   "ms": 517,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 569,
+   "ms": 811,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 345,
+   "ms": 592,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 88,
+   "ms": 75,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 573
+   "ms": 1558
   }
  ],
  "wochenende": {
@@ -198,7 +198,7 @@
   "eigen": true,
   "profil": "Bus (Straßen vom 2026-12-07)",
   "anfragen": {
-   "lokal": 4197,
+   "lokal": 4188,
    "verworfen": 23,
    "oeffentlich": 35,
    "abschnitt_oeffentlich": 27,
@@ -209,25 +209,25 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 15,
-  "fahrplandaten_auswerten": 286,
+  "fahrplandaten_laden": 49,
+  "fahrplandaten_auswerten": 200,
   "osm_auszug_lesen": 5,
   "verbuende": {
-   "vsn": 32,
-   "nvv": 92,
-   "vrb": 52,
-   "rosa": 22,
-   "rvhi": 19,
-   "oeffis": 22
+   "vsn": 27,
+   "nvv": 86,
+   "vrb": 38,
+   "rosa": 16,
+   "rvhi": 13,
+   "oeffis": 14
   },
-  "schulverkehr": 42,
-  "efahrten": 22,
-  "gesamt": 611
+  "schulverkehr": 63,
+  "efahrten": 32,
+  "gesamt": 543
  },
  "osm_quelle": "geofabrik",
  "overpass": [
   "Geofabrik-Auszug (ohne Overpass)"
  ],
- "halte_abweichungen": 41,
+ "halte_abweichungen": 0,
  "haltestellen": 12661
 }

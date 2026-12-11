@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-10T18:58:09Z",
+ "erzeugt": "2026-12-11T20:11:23Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -93,7 +93,7 @@
   "gelesen": 45,
   "fahrten": 290,
   "halte": 2850,
-  "verortet": 2801,
+  "verortet": 2804,
   "skizziert": 45
  },
  "efahrten": {
@@ -123,63 +123,63 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 760,
+   "ms": 653,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 509,
+   "ms": 488,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
-   "code": "000",
-   "ms": 10011,
+   "code": "502",
+   "ms": 680,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
    "code": "500",
-   "ms": 1804,
+   "ms": 1492,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
    "code": "500",
-   "ms": 517,
+   "ms": 461,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 811,
+   "ms": 468,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 592,
+   "ms": 579,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 75,
+   "ms": 233,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1558
+   "ms": 730
   }
  ],
  "wochenende": {
@@ -198,7 +198,7 @@
   "eigen": true,
   "profil": "Bus (Straßen vom 2026-12-07)",
   "anfragen": {
-   "lokal": 4188,
+   "lokal": 4190,
    "verworfen": 23,
    "oeffentlich": 35,
    "abschnitt_oeffentlich": 27,
@@ -209,25 +209,25 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 49,
-  "fahrplandaten_auswerten": 200,
-  "osm_auszug_lesen": 5,
+  "fahrplandaten_laden": 23,
+  "fahrplandaten_auswerten": 339,
+  "osm_auszug_lesen": 7,
   "verbuende": {
-   "vsn": 27,
-   "nvv": 86,
-   "vrb": 38,
-   "rosa": 16,
-   "rvhi": 13,
-   "oeffis": 14
+   "vsn": 39,
+   "nvv": 106,
+   "vrb": 59,
+   "rosa": 23,
+   "rvhi": 20,
+   "oeffis": 22
   },
-  "schulverkehr": 63,
-  "efahrten": 32,
-  "gesamt": 543
+  "schulverkehr": 62,
+  "efahrten": 34,
+  "gesamt": 735
  },
  "osm_quelle": "geofabrik",
  "overpass": [
   "Geofabrik-Auszug (ohne Overpass)"
  ],
- "halte_abweichungen": 0,
+ "halte_abweichungen": 41,
  "haltestellen": 12661
 }

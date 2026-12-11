@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "stand": "2026-12-10T19:05:43Z",
+ "stand": "2026-12-11T20:20:23Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
@@ -4680,8 +4680,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error [Errno -2] Name or service not known>)"
   },
   {
    "id": "n14000250343",
@@ -5141,7 +5140,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (HTTP Error 429: Too Many Requests)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n608963920",
@@ -7392,8 +7392,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n618972486",
@@ -8172,7 +8171,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 111] Connection refused>)"
   },
   {
    "id": "n1570194600",

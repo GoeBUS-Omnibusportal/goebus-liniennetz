@@ -1,11 +1,11 @@
 {
  "version": "1.1",
- "stand": "2026-12-12T19:02:01Z",
+ "stand": "2026-12-13T18:17:56Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
  "anzahl": 515,
- "mit_bus": 48,
+ "mit_bus": 49,
  "schulen": [
   {
    "id": "n1571201710",
@@ -310,23 +310,6 @@
    "pschein": false
   },
   {
-   "id": "n4690480796",
-   "name": "IST Holding GmbH",
-   "web": "https://ist-holding.com/",
-   "tel": "+49 5222 58013-0",
-   "mail": "",
-   "ort": "Bad Salzuflen",
-   "plz": "32108",
-   "strasse": "Daimlerstraße 8",
-   "lage": "52.05567,8.75230",
-   "klassen": "D, C, C1",
-   "bus": true,
-   "beleg": "Theorieunterricht in 7 Tagen Automatik Führerschein LKW Führerschein Klasse C Busführerschein Klasse D LKW & Bus mit Bildungsgutschein Stapler",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n14000185549",
    "name": "Ingo Hofmann",
    "web": "https://www.ingo22.de/StandorteOeffnungszeiten/Bockenem/index.php/",
@@ -425,6 +408,23 @@
    "bus": true,
    "beleg": "CE Klasse C1 Klasse C1E Omnibus Führerschein Klasse D Klasse DE Klasse D1 Klasse D1E",
    "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n13713971414",
+   "name": "Sergej's Fahrschule",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+49 5231 306270;+49 152 34226120",
+   "mail": "info@fahrschule-isaak.de",
+   "ort": "Detmold",
+   "plz": "32756",
+   "strasse": "Sprottauer Straße 1",
+   "lage": "51.94124,8.85653",
+   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
+   "bus": true,
+   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
+   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -646,6 +646,23 @@
    "bus": true,
    "beleg": "rzeuge – ausgenommen Kraftfahrzeuge der Klassen AM, A1, A2, A, D1 und D - mit einer zulässigen Gesamtmass",
    "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n5611303244",
+   "name": "Isaak",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+4952618087653",
+   "mail": "",
+   "ort": "Lemgo",
+   "plz": "32657",
+   "strasse": "Lagesche Straße 32",
+   "lage": "52.02313,8.89111",
+   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
+   "bus": true,
+   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
+   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -979,8 +996,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n11124018680",
@@ -3779,8 +3795,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "w111635658",
@@ -3988,7 +4003,7 @@
    "plz": "38667",
    "strasse": "Herzog-Julius-Straße 33",
    "lage": "51.88418,10.56114",
-   "klassen": "CE, C",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
@@ -4107,8 +4122,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n2974244240",
@@ -4306,6 +4320,22 @@
    "azav": false,
    "grund": "",
    "pschein": false
+  },
+  {
+   "id": "n4690480796",
+   "name": "IST Holding GmbH",
+   "web": "https://ist-holding.com/",
+   "tel": "+49 5222 58013-0",
+   "mail": "",
+   "ort": "Bad Salzuflen",
+   "plz": "32108",
+   "strasse": "Daimlerstraße 8",
+   "lage": "52.05567,8.75230",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n10539001214",
@@ -4956,8 +4986,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n2579689382",
@@ -4991,22 +5020,6 @@
    "azav": false,
    "grund": "",
    "pschein": false
-  },
-  {
-   "id": "n13713971414",
-   "name": "Sergej's Fahrschule",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+49 5231 306270;+49 152 34226120",
-   "mail": "info@fahrschule-isaak.de",
-   "ort": "Detmold",
-   "plz": "32756",
-   "strasse": "Sprottauer Straße 1",
-   "lage": "51.94124,8.85653",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
   },
   {
    "id": "n9667021548",
@@ -5676,8 +5689,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "w677843300",
@@ -5856,12 +5868,11 @@
    "plz": "37075",
    "strasse": "Weender Landstraße 51",
    "lage": "51.54394,9.93178",
-   "klassen": "C, CE, C1, C1E",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n3936191268",
@@ -6253,8 +6264,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n11188775822",
@@ -6880,22 +6890,6 @@
    "pschein": false
   },
   {
-   "id": "n5611303244",
-   "name": "Isaak",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+4952618087653",
-   "mail": "",
-   "ort": "Lemgo",
-   "plz": "32657",
-   "strasse": "Lagesche Straße 32",
-   "lage": "52.02313,8.89111",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
-  },
-  {
    "id": "n4885268275",
    "name": "Zöllner",
    "web": "",
@@ -6924,7 +6918,7 @@
    "klassen": "",
    "bus": false,
    "beleg": "",
-   "azav": true,
+   "azav": false,
    "grund": "",
    "pschein": false
   },
@@ -7406,8 +7400,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n4119792516",
@@ -7744,7 +7737,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n7744133315",

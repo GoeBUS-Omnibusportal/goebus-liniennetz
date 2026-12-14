@@ -1,17 +1,17 @@
 # Abgleich der Liniennetze
 
-Erzeugt: 2026-12-13T18:11:10Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
+Erzeugt: 2026-12-14T19:58:48Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
 
 Overpass: Geofabrik-Auszug (ohne Overpass)
 
-## VSN – 154 Linien
+## VSN – 152 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 48 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 47 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 800
 - **Weniger als drei Halte:** 800
 - **Gleiche Nummer, mehrere Betreiber:** 160 (Regionalbus Braunschweig, VSN-Direkt), 34 (Göttinger Verkehrsbetriebe, VSN-Direkt)
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 201, 202, 203
+- **Neu in den Fahrplandaten:** 259
 - **Nur in OpenStreetMap (network passt zum Verbund):** 455, 837
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
@@ -19,11 +19,11 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## NVV – 433 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 65 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
-- **Ohne Betreiber in den Fahrplandaten:** 152, 170, 23, 300, 516, 882
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 64 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Ohne Betreiber in den Fahrplandaten:** 152, 170, 23, 300, 50, 516, 54, 64, 76, 820, 881, 882
 - **Weniger als drei Halte:** 152, 170, 74, SEV5
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 56, 151, 400, 448, 800, SEV5
+- **Neu in den Fahrplandaten:** 76, 341
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
@@ -31,11 +31,11 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## VRB – 302 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 122 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 123 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 300, 440, 460, 470, 875
 - **Weniger als drei Halte:** 300, 440, 460, 470, 875, X2
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Neu in den Fahrplandaten:** 188, 830
 - **Nur in OpenStreetMap (network passt zum Verbund):** 166, 837, 166 - 1040
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
@@ -67,12 +67,12 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## OEFFIS – 74 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 16 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 15 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 39, 521, 522, 524, 525, 59, 79
 - **Weniger als drei Halte:** 39, 79
 - **Gleiche Nummer, mehrere Betreiber:** 812 (LK Schaumburg, Ostwestfalen-Lippe)
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Neu in den Fahrplandaten:** 59
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine

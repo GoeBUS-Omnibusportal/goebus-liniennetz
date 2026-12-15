@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "stand": "2026-12-14T20:03:48Z",
+ "stand": "2026-12-15T23:43:47Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
@@ -523,9 +523,9 @@
    "plz": "37075",
    "strasse": "Weender Landstraße 77",
    "lage": "51.54758,9.93070",
-   "klassen": "C1, C1E, C, CE, D1, D1E, DE, D",
+   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
    "bus": true,
-   "beleg": "en Führerscheinklasse D1 Führerscheinklasse D1: Berechtigung",
+   "beleg": "en Führerscheinklasse D1 Kontakt 🚌 Bus Führerschein 🚌",
    "azav": false,
    "grund": "",
    "pschein": false
@@ -5140,7 +5140,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (HTTP Error 403: Forbidden)"
+   "grund": "Website nicht erreichbar (HTTP Error 429: Too Many Requests)"
   },
   {
    "id": "n608963920",

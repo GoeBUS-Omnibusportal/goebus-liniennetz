@@ -114,9 +114,6 @@
 						<li class="searchSlot" data-util--navigation-target="searchSlot"></li>
 						
 					<li class="" role="none">
-						<a data-navbar--index-target="link" href="/preisauskunft" role="menuitem">Preisauskunft</a>
-				</li>
-					<li class="" role="none">
 						<a data-navbar--index-target="link" href="/fahrplaene" role="menuitem">Fahrpläne</a>
 				</li>
 					<li class="" role="none">
@@ -267,11 +264,11 @@ document.addEventListener('DOMContentLoaded', initFahrplanFilter);
 			<p>Bahnhofsplatz 5, 37073 Göttingen<br>(am ZOB)<br><br>
 				Öffnungszeiten:<br>Mo-Fr 7:00 Uhr bis 17:00 Uhr<br><br>VSN Info-Telefon:<br><a href="tel:0551820700600">0551 820 700 600</a></p>
 		</div>
-		
+
 		<div class="footer-col">
 			<p class="footer-header"><strong>Ihre VSN Abo-Zentrale</strong></p>
 			<p>(im Hause der GöVB)</p>
-			 
+
 			<p>Telefon: <a href="tel:055138444873">0551 38 444 873</a><br><a href="mailto:abozentrale@goevb.de">abozentrale@goevb.de</a></p>
 		</div>
 
@@ -281,10 +278,10 @@ document.addEventListener('DOMContentLoaded', initFahrplanFilter);
 			<a href="https://play.google.com/store/apps/details?id=de.hafas.android.vbn" target="_blank" rel="noopener" aria-label="Link zur VSN App im Google PlayStore"><img src="/theme/images/google-play-badge.svg" alt="" style="margin-bottom: 1rem;"></a>
 		</div>
 	</div>
-	
+
 	<hr>
-	
-	<div class="footer-row-2">	
+
+	<div class="footer-row-2">
 		<div class="footer-col">
 			<ul>
 				<li><a href="/impressum">Impressum</a></li>
@@ -292,7 +289,7 @@ document.addEventListener('DOMContentLoaded', initFahrplanFilter);
 				<li><a href="/erklaerung-zur-barrierefreiheit">Erklärung zur Barrierefreiheit</a></li>
 			</ul>
 		</div>
-		
+
 		<div class="footer-col footer-col-social">
 			<a class="footer-social" href="https://instagram.com/vsn.mitherzbewegen?igshid=ZDdkNTZiNTM=" rel="noopener" target="_blank"><img src="/theme/images/instagram.svg" alt="Instagram"></a>
 			<a class="footer-social" href="https://www.facebook.com/VSNMitHerzbewegen/" rel="noopener" target="_blank"><img src="/theme/images/facebook.svg" alt="Facebook"></a>
@@ -300,28 +297,25 @@ document.addEventListener('DOMContentLoaded', initFahrplanFilter);
 		</div>
 	</div>
 
-	<div 
-		class="mobilenav sticky-footer-nav" 
+	<div
+		class="mobilenav sticky-footer-nav"
 		data-controller="navbar--index util--navigation"
-		data-util--navigation-active-class="active" 
-		aria-label="Hauptnavigation (Footer)"
-	>
-	<a href="/" data-turbolinks="false" class="fn-fahrplaner">Fahrplaner</a>
-	<a href="/preisauskunft" data-turbolinks="false" class="fn-preisauskunft">Fahrplaner</a>
-	<a href="/verkehrsmeldungen" data-turbolinks="false" class="fn-verkehrsmeldungen">Verkehrsmeldungen</a>
+		data-util--navigation-active-class="active"
+		aria-label="Hauptnavigation (Footer)">
+		<a href="/" data-turbolinks="false" class="fn-fahrplaner">Fahrplaner</a>
+				<a href="/verkehrsmeldungen" data-turbolinks="false" class="fn-verkehrsmeldungen">Verkehrsmeldungen</a>
 
-	<button 
-		type="button"
-		class="main-navigation__toggle footer-toggle"
-		data-action="click->util--navigation#toggleAndScroll"
-		data-util--navigation-target="ariaExpanded"
-		aria-expanded="false"
-		aria-label="Menü ein-/ausklappen"
-	>
-		<span class="main-navigation__toggle--icon" 
-			data-util--navigation-target="trigger">
-		</span>
-	</button>
+		<button
+			type="button"
+			class="main-navigation__toggle footer-toggle"
+			data-action="click->util--navigation#toggleAndScroll"
+			data-util--navigation-target="ariaExpanded"
+			aria-expanded="false"
+			aria-label="Menü ein-/ausklappen">
+			<span class="main-navigation__toggle--icon"
+				data-util--navigation-target="trigger">
+			</span>
+		</button>
 	</div>
 </footer>
 	<style>

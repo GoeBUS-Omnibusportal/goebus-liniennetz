@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-16T15:25:46Z",
+ "erzeugt": "2026-12-17T10:39:02Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -8,84 +8,84 @@
    "linien": 152,
    "liste_wege": 140,
    "liste_neu": 1,
-   "osm_verlauf": 0,
+   "osm_verlauf": 124,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 46,
+   "verlauf_vorwoche": 0,
    "aus_vorwoche": 10,
    "gleiche_nummer_entfernt": 9,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   },
   "nvv": {
    "datei": "nvv_linien.json",
    "linien": 433,
-   "liste_wege": 409,
-   "liste_neu": 9,
-   "osm_verlauf": 0,
+   "liste_wege": 412,
+   "liste_neu": 6,
+   "osm_verlauf": 164,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 47,
-   "aus_vorwoche": 9,
+   "verlauf_vorwoche": 0,
+   "aus_vorwoche": 12,
    "gleiche_nummer_entfernt": 11,
    "stadtbus_zugeordnet": 25,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   },
   "vrb": {
    "datei": "vrb_linien.json",
-   "linien": 300,
+   "linien": 302,
    "liste_wege": 290,
-   "liste_neu": 2,
-   "osm_verlauf": 0,
+   "liste_neu": 4,
+   "osm_verlauf": 232,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 119,
+   "verlauf_vorwoche": 0,
    "aus_vorwoche": 3,
-   "gleiche_nummer_entfernt": 7,
+   "gleiche_nummer_entfernt": 6,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   },
   "rosa": {
    "datei": "svhi_rvhi_linien.json",
    "linien": 80,
    "liste_wege": 62,
    "liste_neu": 2,
-   "osm_verlauf": 0,
+   "osm_verlauf": 54,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 23,
+   "verlauf_vorwoche": 0,
    "aus_vorwoche": 1,
    "gleiche_nummer_entfernt": 0,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   },
   "rvhi": {
    "datei": "rvhi_linien.json",
    "linien": 59,
    "liste_wege": 41,
    "liste_neu": 2,
-   "osm_verlauf": 0,
+   "osm_verlauf": 35,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 8,
+   "verlauf_vorwoche": 0,
    "aus_vorwoche": 2,
    "gleiche_nummer_entfernt": 0,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   },
   "oeffis": {
    "datei": "vhp_linien.json",
    "linien": 74,
    "liste_wege": 62,
    "liste_neu": 6,
-   "osm_verlauf": 0,
+   "osm_verlauf": 34,
    "fahrplan_verlauf": 0,
-   "verlauf_vorwoche": 14,
-   "aus_vorwoche": 4,
+   "verlauf_vorwoche": 0,
+   "aus_vorwoche": 2,
    "gleiche_nummer_entfernt": 0,
    "stadtbus_zugeordnet": 0,
    "gebiete": 0,
-   "osm": "nicht erreichbar"
+   "osm": "ok (Auszug)"
   }
  },
  "schulverkehr": {
@@ -93,7 +93,7 @@
   "gelesen": 45,
   "fahrten": 290,
   "halte": 2850,
-  "verortet": 2801,
+  "verortet": 2804,
   "skizziert": 45
  },
  "efahrten": {
@@ -123,63 +123,63 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 600,
+   "ms": 582,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 398,
+   "ms": 265,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
    "code": "502",
-   "ms": 605,
+   "ms": 470,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
    "code": "500",
-   "ms": 1254,
+   "ms": 964,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
    "code": "500",
-   "ms": 418,
+   "ms": 347,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 591,
+   "ms": 303,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 455,
+   "ms": 430,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 157,
+   "ms": 111,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1185
+   "ms": 1325
   }
  ],
  "wochenende": {
@@ -198,37 +198,36 @@
   "eigen": true,
   "profil": "Bus (Straßen vom 2026-12-14)",
   "anfragen": {
-   "lokal": 5269,
-   "verworfen": 10,
-   "abschnitt_lokal": 121,
-   "oeffentlich": 15,
-   "abschnitt_gerade": 17
+   "lokal": 3911,
+   "verworfen": 9,
+   "abschnitt_lokal": 80,
+   "oeffentlich": 9,
+   "abschnitt_oeffentlich": 2,
+   "abschnitt_gerade": 9
   },
   "fehler": ""
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 68,
-  "fahrplandaten_auswerten": 218,
-  "osm_auszug_lesen": 0,
+  "fahrplandaten_laden": 47,
+  "fahrplandaten_auswerten": 283,
+  "osm_auszug_lesen": 7,
   "verbuende": {
-   "vsn": 13,
-   "nvv": 32,
-   "vrb": 28,
-   "rosa": 4,
-   "rvhi": 1,
-   "oeffis": 3
+   "vsn": 41,
+   "nvv": 71,
+   "vrb": 56,
+   "rosa": 24,
+   "rvhi": 20,
+   "oeffis": 22
   },
-  "schulverkehr": 51,
-  "efahrten": 27,
-  "gesamt": 445
+  "schulverkehr": 41,
+  "efahrten": 21,
+  "gesamt": 635
  },
- "osm_quelle": "overpass",
+ "osm_quelle": "geofabrik",
  "overpass": [
-  "Fehler: https://overpass-api.de/api/interpreter (HTTP Error 502: Bad Gateway)",
-  "Fehler: https://overpass.kumi.systems/api/interpreter (Expecting value: line 1 column 1 (char 0))",
-  "Fehler: https://overpass.private.coffee/api/interpreter (Expecting value: line 1 column 1 (char 0))"
+  "Geofabrik-Auszug (ohne Overpass)"
  ],
- "halte_abweichungen": 0,
+ "halte_abweichungen": 40,
  "haltestellen": 12717
 }

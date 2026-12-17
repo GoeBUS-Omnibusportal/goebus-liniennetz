@@ -1,61 +1,61 @@
 # Abgleich der Liniennetze
 
-Erzeugt: 2026-12-16T15:25:46Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
+Erzeugt: 2026-12-17T10:39:02Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
 
-Overpass: Fehler: https://overpass-api.de/api/interpreter (HTTP Error 502: Bad Gateway) · Fehler: https://overpass.kumi.systems/api/interpreter (Expecting value: line 1 column 1 (char 0)) · Fehler: https://overpass.private.coffee/api/interpreter (Expecting value: line 1 column 1 (char 0))
+Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## VSN – 152 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 47 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (46 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 47 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 800
 - **Weniger als drei Halte:** 800
 - **Gleiche Nummer, mehrere Betreiber:** 160 (Regionalbus Braunschweig, VSN-Direkt), 34 (Göttinger Verkehrsbetriebe, VSN-Direkt)
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
 - **Neu in den Fahrplandaten:** keine
-- **Nur in OpenStreetMap (network passt zum Verbund):** keine
+- **Nur in OpenStreetMap (network passt zum Verbund):** 455, 837
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
 - **Linienübersicht nicht abrufbar:** keine
 
 ## NVV – 433 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 48 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (47 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 60 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 152, 170, 23, 300, 50, 516, 54, 64, 76, 820, 881, 882
 - **Weniger als drei Halte:** 152, 170, 74, SEV5
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** 300
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 54, 152, 300
+- **Neu in den Fahrplandaten:** keine
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
 - **Linienübersicht nicht abrufbar:** keine
 
-## VRB – 300 Linien
+## VRB – 302 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 120 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (119 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
-- **Ohne Betreiber in den Fahrplandaten:** 300, 470, 875
-- **Weniger als drei Halte:** 300, 470, 875, X2
-- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** 440, 460
-- **Neu in den Fahrplandaten:** keine
-- **Nur in OpenStreetMap (network passt zum Verbund):** keine
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 122 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Ohne Betreiber in den Fahrplandaten:** 300, 440, 460, 470, 875
+- **Weniger als drei Halte:** 300, 440, 460, 470, 875, X2
+- **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
+- **Neu in den Fahrplandaten:** 440, 460
+- **Nur in OpenStreetMap (network passt zum Verbund):** 166, 837, 166 - 1040
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
 - **Linienübersicht nicht abrufbar:** keine
 
 ## ROSA – 80 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 23 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (23 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 24 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 43, 5
 - **Weniger als drei Halte:** 43
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
 - **Neu in den Fahrplandaten:** keine
-- **Nur in OpenStreetMap (network passt zum Verbund):** keine
+- **Nur in OpenStreetMap (network passt zum Verbund):** 52/22, 52/23, 52/25, 52/53, 501/52, 52/501, 201/202, 641/501/52
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
 - **Linienübersicht nicht abrufbar:** keine
 
 ## RVHI – 59 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 8 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (8 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 8 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 43, 5
 - **Weniger als drei Halte:** 43, 5
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
@@ -67,7 +67,7 @@ Overpass: Fehler: https://overpass-api.de/api/interpreter (HTTP Error 502: Bad G
 
 ## OEFFIS – 74 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 14 OpenStreetMap, 0 teilweise, 0 nur Haltestellen (14 aus der Vorwoche übernommen) · OpenStreetMap: nicht erreichbar
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 15 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 39, 521, 522, 524, 525, 59, 79
 - **Weniger als drei Halte:** 39, 79
 - **Gleiche Nummer, mehrere Betreiber:** 812 (LK Schaumburg, Ostwestfalen-Lippe)

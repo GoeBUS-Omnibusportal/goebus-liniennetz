@@ -1,11 +1,11 @@
 {
  "version": "1.1",
- "stand": "2026-12-19T09:55:57Z",
+ "stand": "2026-12-20T10:13:34Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
  "anzahl": 515,
- "mit_bus": 49,
+ "mit_bus": 43,
  "schulen": [
   {
    "id": "n1571201710",
@@ -242,23 +242,6 @@
    "pschein": false
   },
   {
-   "id": "n9774785230",
-   "name": "Bormann",
-   "web": "https://fahrschule-bormann.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Auetal",
-   "plz": "31749",
-   "strasse": "Marktplatz 6",
-   "lage": "52.23192,9.23580",
-   "klassen": "D, D1E, D1, DE, C1E, C1, CE, C",
-   "bus": true,
-   "beleg": "er in der Personenbeförderung, die eine Fahrerlaubnis der Klassen D1, D1E, D, DE oder eine gleichwertige Kla",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n11039917138",
    "name": "Jäger-Stein",
    "web": "https://www.jaeger-stein.de/",
@@ -344,40 +327,6 @@
    "pschein": false
   },
   {
-   "id": "n14115947476",
-   "name": "Fahrschule Schlender",
-   "web": "https://www.fahrschule-schlender.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Brakel",
-   "plz": "33034",
-   "strasse": "Nieheimer Straße 11",
-   "lage": "51.71636,9.17951",
-   "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
-   "bus": true,
-   "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n1783981994",
-   "name": "Fahrschule Jendritzki – Hauptstelle Süd",
-   "web": "https://www.fs-jendritzki.de/",
-   "tel": "+49 172 5422834",
-   "mail": "",
-   "ort": "Braunschweig",
-   "plz": "38126",
-   "strasse": "Retemeyerstraße 1e",
-   "lage": "52.23273,10.55876",
-   "klassen": "C1E, C1, CE, C, D",
-   "bus": true,
-   "beleg": "sen. Anhänger bis 5 t für Inhaber der Klasse B, eine modulare Theorie für C, CE und D, weitere Prüforganisationen und Begleit",
-   "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n3274138918",
    "name": "Fahrschule Schmidt",
    "web": "https://www.fahrschule-schmidt.de/",
@@ -408,23 +357,6 @@
    "bus": true,
    "beleg": "CE Klasse C1 Klasse C1E Omnibus Führerschein Klasse D Klasse DE Klasse D1 Klasse D1E",
    "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n13713971414",
-   "name": "Sergej's Fahrschule",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+49 5231 306270;+49 152 34226120",
-   "mail": "info@fahrschule-isaak.de",
-   "ort": "Detmold",
-   "plz": "32756",
-   "strasse": "Sprottauer Straße 1",
-   "lage": "51.94124,8.85653",
-   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
-   "bus": true,
-   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
-   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -667,23 +599,6 @@
    "pschein": false
   },
   {
-   "id": "n5611303244",
-   "name": "Isaak",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+4952618087653",
-   "mail": "",
-   "ort": "Lemgo",
-   "plz": "32657",
-   "strasse": "Lagesche Straße 32",
-   "lage": "52.02313,8.89111",
-   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
-   "bus": true,
-   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n313339651",
    "name": "Reiner's City Fahrschule",
    "web": "https://www.reiners-city-fahrschule.eu/",
@@ -799,23 +714,6 @@
    "bus": true,
    "beleg": "Mit der Berechtigung von Führerscheinklasse D1 darf auch die Klasse D1E gefahren werde",
    "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n14008347475",
-   "name": "Fahrschule Schlender",
-   "web": "https://www.fahrschule-schlender.de/",
-   "tel": "+49 172 5652280",
-   "mail": "info@fahrschule-schlender.de",
-   "ort": "Warburg",
-   "plz": "34414",
-   "strasse": "Bahnhofstraße 31",
-   "lage": "51.49239,9.15647",
-   "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
-   "bus": true,
-   "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
-   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -3551,12 +3449,11 @@
    "plz": "",
    "strasse": "Lange Straße 2",
    "lage": "51.47452,9.01019",
-   "klassen": "C1E, C1",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n14023675833",
@@ -3900,6 +3797,22 @@
    "pschein": false
   },
   {
+   "id": "n9774785230",
+   "name": "Bormann",
+   "web": "https://fahrschule-bormann.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Auetal",
+   "plz": "31749",
+   "strasse": "Marktplatz 6",
+   "lage": "52.23192,9.23580",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (The read operation timed out)"
+  },
+  {
    "id": "n9774743113",
    "name": "Radler",
    "web": "https://www.fahrschule-radler.de/fahrschule-radler/fahrschule-auetal-rehren-fuehrerschein.html",
@@ -3957,7 +3870,7 @@
    "ort": "Bad Arolsen",
    "plz": "34454",
    "strasse": "Bahnhofstraße 67",
-   "lage": "51.38109,9.00525",
+   "lage": "51.38113,9.00525",
    "klassen": "",
    "bus": false,
    "beleg": "",
@@ -4816,6 +4729,22 @@
    "pschein": false
   },
   {
+   "id": "n14115947476",
+   "name": "Fahrschule Schlender",
+   "web": "https://www.fahrschule-schlender.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Brakel",
+   "plz": "33034",
+   "strasse": "Nieheimer Straße 11",
+   "lage": "51.71636,9.17951",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+  },
+  {
    "id": "n14100979159",
    "name": "Fahschule Thomas Koch",
    "web": "https://www.fahrschulen-thomas-koch.de/",
@@ -4863,6 +4792,23 @@
    "beleg": "",
    "azav": false,
    "grund": ""
+  },
+  {
+   "id": "n1783981994",
+   "name": "Fahrschule Jendritzki – Hauptstelle Süd",
+   "web": "https://www.fs-jendritzki.de/",
+   "tel": "+49 172 5422834",
+   "mail": "",
+   "ort": "Braunschweig",
+   "plz": "38126",
+   "strasse": "Retemeyerstraße 1e",
+   "lage": "52.23273,10.55876",
+   "klassen": "C1E, C1, CE, C",
+   "bus": false,
+   "beleg": "",
+   "azav": true,
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n3332974076",
@@ -5028,6 +4974,22 @@
    "pschein": false
   },
   {
+   "id": "n13713971414",
+   "name": "Sergej's Fahrschule",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+49 5231 306270;+49 152 34226120",
+   "mail": "info@fahrschule-isaak.de",
+   "ort": "Detmold",
+   "plz": "32756",
+   "strasse": "Sprottauer Straße 1",
+   "lage": "51.94124,8.85653",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+  },
+  {
    "id": "n9667021548",
    "name": "Fahrschule Sieke",
    "web": "https://www.fahrschule-sieke.de/",
@@ -5037,12 +4999,11 @@
    "plz": "34474",
    "strasse": "Hauptstraße 2",
    "lage": "51.51153,8.99679",
-   "klassen": "C1E, C1",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n11247854672",
@@ -5897,7 +5858,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "Website nicht erreichbar (HTTP Error 404: Not Found)"
   },
   {
    "id": "n4770378172",
@@ -6884,6 +6845,22 @@
    "pschein": false
   },
   {
+   "id": "n5611303244",
+   "name": "Isaak",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+4952618087653",
+   "mail": "",
+   "ort": "Lemgo",
+   "plz": "32657",
+   "strasse": "Lagesche Straße 32",
+   "lage": "52.02313,8.89111",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+  },
+  {
    "id": "n4885268275",
    "name": "Zöllner",
    "web": "",
@@ -7749,8 +7726,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
   },
   {
    "id": "n7744133315",
@@ -8354,6 +8330,23 @@
    "beleg": "",
    "azav": false,
    "grund": ""
+  },
+  {
+   "id": "n14008347475",
+   "name": "Fahrschule Schlender",
+   "web": "https://www.fahrschule-schlender.de/",
+   "tel": "+49 172 5652280",
+   "mail": "info@fahrschule-schlender.de",
+   "ort": "Warburg",
+   "plz": "34414",
+   "strasse": "Bahnhofstraße 31",
+   "lage": "51.49239,9.15647",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": true,
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n1685208270",

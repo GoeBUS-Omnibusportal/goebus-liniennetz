@@ -1,29 +1,12 @@
 {
  "version": "1.1",
- "stand": "2026-12-20T10:13:34Z",
+ "stand": "2026-12-21T11:19:14Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
- "anzahl": 515,
+ "anzahl": 521,
  "mit_bus": 43,
  "schulen": [
-  {
-   "id": "n1571201710",
-   "name": "Bildungszentrum für Verkehr Janik",
-   "web": "https://www.bzvjanik.de/",
-   "tel": "+49 5041 77 66 46",
-   "mail": "info@bzvjanik.de",
-   "ort": "",
-   "plz": "",
-   "strasse": "",
-   "lage": "52.21563,9.55634",
-   "klassen": "C, CE, D",
-   "bus": true,
-   "beleg": "Ausbildungsfahrten mit Kraftomnibussen (Klasse D) · Rangier- und Praxisübungen mit Kra",
-   "azav": false,
-   "grund": "",
-   "pschein": false
-  },
   {
    "id": "n11218242253",
    "name": "Fahrschule Bormann",
@@ -242,6 +225,23 @@
    "pschein": false
   },
   {
+   "id": "n9774785230",
+   "name": "Bormann",
+   "web": "https://fahrschule-bormann.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Auetal",
+   "plz": "31749",
+   "strasse": "Marktplatz 6",
+   "lage": "52.23192,9.23580",
+   "klassen": "D, D1E, D1, DE, C1E, C1, CE, C",
+   "bus": true,
+   "beleg": "er in der Personenbeförderung, die eine Fahrerlaubnis der Klassen D1, D1E, D, DE oder eine gleichwertige Kla",
+   "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
    "id": "n11039917138",
    "name": "Jäger-Stein",
    "web": "https://www.jaeger-stein.de/",
@@ -271,23 +271,6 @@
    "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
    "bus": true,
    "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n4690480796",
-   "name": "IST Holding GmbH",
-   "web": "https://ist-holding.com/",
-   "tel": "+49 5222 58013-0",
-   "mail": "",
-   "ort": "Bad Salzuflen",
-   "plz": "32108",
-   "strasse": "Daimlerstraße 8",
-   "lage": "52.05567,8.75230",
-   "klassen": "D, C, C1",
-   "bus": true,
-   "beleg": "Theorieunterricht in 7 Tagen Automatik Führerschein LKW Führerschein Klasse C Busführerschein Klasse D LKW & Bus mit Bildungsgutschein Stapler",
    "azav": true,
    "grund": "",
    "pschein": false
@@ -327,6 +310,23 @@
    "pschein": false
   },
   {
+   "id": "n14115947476",
+   "name": "Fahrschule Schlender",
+   "web": "https://www.fahrschule-schlender.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Brakel",
+   "plz": "33034",
+   "strasse": "Nieheimer Straße 11",
+   "lage": "51.71636,9.17951",
+   "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
+   "bus": true,
+   "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
+   "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
    "id": "n3274138918",
    "name": "Fahrschule Schmidt",
    "web": "https://www.fahrschule-schmidt.de/",
@@ -361,19 +361,19 @@
    "pschein": false
   },
   {
-   "id": "n9178236873",
-   "name": "Fahrschule Mathias Friedrich",
-   "web": "https://fahrschule-mathias-friedrich.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Edermünde",
-   "plz": "34295",
-   "strasse": "Klappgasse 2a",
-   "lage": "51.22108,9.38583",
-   "klassen": "C1, C1E, D1E, D, C, CE, D1, DE",
+   "id": "n13713971414",
+   "name": "Sergej's Fahrschule",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+49 5231 306270;+49 152 34226120",
+   "mail": "info@fahrschule-isaak.de",
+   "ort": "Detmold",
+   "plz": "32756",
+   "strasse": "Sprottauer Straße 1",
+   "lage": "51.94124,8.85653",
+   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
    "bus": true,
-   "beleg": "Einschluss - Sonstiges Klasse C1E berechtigt zum Führen von Fahrzeugen der Klassen BE, sowie D1E, sofern der Inhaber zum Führen von Fahr",
-   "azav": false,
+   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
+   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -514,40 +514,6 @@
    "pschein": false
   },
   {
-   "id": "n11645785168",
-   "name": "Fahrschule Friedrich",
-   "web": "https://fahrschule-mathias-friedrich.de",
-   "tel": "+49 172 2630900;+49 172 2865620",
-   "mail": "info@fahrschule-mathias-friedrich.de",
-   "ort": "Kassel",
-   "plz": "34123",
-   "strasse": "Pfarrstraße 4",
-   "lage": "51.30301,9.53182",
-   "klassen": "C1, C1E, D1E, D, C, CE, D1, DE",
-   "bus": true,
-   "beleg": "Einschluss - Sonstiges Klasse C1E berechtigt zum Führen von Fahrzeugen der Klassen BE, sowie D1E, sofern der Inhaber zum Führen von Fahr",
-   "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n1514444748",
-   "name": "KVI Fahrschule",
-   "web": "http://kvi-fahrschule.de",
-   "tel": "+49 561 60290771",
-   "mail": "info@kvi-fahrschulen.de",
-   "ort": "Kassel",
-   "plz": "34125",
-   "strasse": "An der Fuldabrücke 2",
-   "lage": "51.31548,9.50551",
-   "klassen": "C1E, C1, CE, C, D1, D",
-   "bus": true,
-   "beleg": "C und CE Erfahre mehr BUS Klasse D und D1 Erfahre mehr Hier fin",
-   "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n13140761922",
    "name": "Fahrschule Peschke",
    "web": "https://www.fahrschule-peschke.de/",
@@ -595,6 +561,23 @@
    "bus": true,
    "beleg": "rzeuge – ausgenommen Kraftfahrzeuge der Klassen AM, A1, A2, A, D1 und D - mit einer zulässigen Gesamtmass",
    "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n5611303244",
+   "name": "Isaak",
+   "web": "https://fahrschule-isaak.de/",
+   "tel": "+4952618087653",
+   "mail": "",
+   "ort": "Lemgo",
+   "plz": "32657",
+   "strasse": "Lagesche Straße 32",
+   "lage": "52.02313,8.89111",
+   "klassen": "C1, C1E, C, CE, D1, D1E, D, DE",
+   "bus": true,
+   "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
+   "azav": true,
    "grund": "",
    "pschein": false
   },
@@ -718,6 +701,23 @@
    "pschein": false
   },
   {
+   "id": "n14008347475",
+   "name": "Fahrschule Schlender",
+   "web": "https://www.fahrschule-schlender.de/",
+   "tel": "+49 172 5652280",
+   "mail": "info@fahrschule-schlender.de",
+   "ort": "Warburg",
+   "plz": "34414",
+   "strasse": "Bahnhofstraße 31",
+   "lage": "51.49239,9.15647",
+   "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
+   "bus": true,
+   "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
+   "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
    "id": "n14142340201",
    "name": "Fahrschule Augustin",
    "web": "https://www.fahrschule-augustin.de/",
@@ -781,6 +781,22 @@
    "beleg": "",
    "azav": false,
    "grund": ""
+  },
+  {
+   "id": "n1571201710",
+   "name": "Bildungszentrum für Verkehr Janik",
+   "web": "https://www.bzvjanik.de/",
+   "tel": "+49 5041 77 66 46",
+   "mail": "info@bzvjanik.de",
+   "ort": "",
+   "plz": "",
+   "strasse": "",
+   "lage": "52.21563,9.55634",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n3306107466",
@@ -3797,22 +3813,6 @@
    "pschein": false
   },
   {
-   "id": "n9774785230",
-   "name": "Bormann",
-   "web": "https://fahrschule-bormann.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Auetal",
-   "plz": "31749",
-   "strasse": "Marktplatz 6",
-   "lage": "52.23192,9.23580",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (The read operation timed out)"
-  },
-  {
    "id": "n9774743113",
    "name": "Radler",
    "web": "https://www.fahrschule-radler.de/fahrschule-radler/fahrschule-auetal-rehren-fuehrerschein.html",
@@ -3936,7 +3936,7 @@
    "plz": "38667",
    "strasse": "Herzog-Julius-Straße 33",
    "lage": "51.88418,10.56114",
-   "klassen": "CE, C",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
@@ -4252,8 +4252,23 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+  },
+  {
+   "id": "n4690480796",
+   "name": "IST Holding GmbH",
+   "web": "https://ist-holding.com/",
+   "tel": "+49 5222 58013-0",
+   "mail": "",
+   "ort": "Bad Salzuflen",
+   "plz": "32108",
+   "strasse": "Daimlerstraße 8",
+   "lage": "52.05567,8.75230",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n10539001214",
@@ -4729,22 +4744,6 @@
    "pschein": false
   },
   {
-   "id": "n14115947476",
-   "name": "Fahrschule Schlender",
-   "web": "https://www.fahrschule-schlender.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Brakel",
-   "plz": "33034",
-   "strasse": "Nieheimer Straße 11",
-   "lage": "51.71636,9.17951",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
-  },
-  {
    "id": "n14100979159",
    "name": "Fahschule Thomas Koch",
    "web": "https://www.fahrschulen-thomas-koch.de/",
@@ -4974,22 +4973,6 @@
    "pschein": false
   },
   {
-   "id": "n13713971414",
-   "name": "Sergej's Fahrschule",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+49 5231 306270;+49 152 34226120",
-   "mail": "info@fahrschule-isaak.de",
-   "ort": "Detmold",
-   "plz": "32756",
-   "strasse": "Sprottauer Straße 1",
-   "lage": "51.94124,8.85653",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
-  },
-  {
    "id": "n9667021548",
    "name": "Fahrschule Sieke",
    "web": "https://www.fahrschule-sieke.de/",
@@ -5153,6 +5136,22 @@
    "beleg": "",
    "azav": false,
    "grund": ""
+  },
+  {
+   "id": "n9178236873",
+   "name": "Fahrschule Mathias Friedrich",
+   "web": "https://fahrschule-mathias-friedrich.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Edermünde",
+   "plz": "34295",
+   "strasse": "Klappgasse 2a",
+   "lage": "51.22108,9.38583",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n5851741199",
@@ -5557,8 +5556,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n7877530782",
@@ -5591,8 +5589,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (Remote end closed connection without response)"
   },
   {
    "id": "n8729379142",
@@ -5657,8 +5654,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "w677843300",
@@ -5837,12 +5833,11 @@
    "plz": "37075",
    "strasse": "Weender Landstraße 51",
    "lage": "51.54394,9.93178",
-   "klassen": "C, CE, C1, C1E",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n3936191268",
@@ -5858,7 +5853,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (HTTP Error 404: Not Found)"
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n4770378172",
@@ -6218,8 +6213,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n11188775822",
@@ -6322,6 +6316,22 @@
    "pschein": false
   },
   {
+   "id": "n11645785168",
+   "name": "Fahrschule Friedrich",
+   "web": "https://fahrschule-mathias-friedrich.de",
+   "tel": "+49 172 2630900;+49 172 2865620",
+   "mail": "info@fahrschule-mathias-friedrich.de",
+   "ort": "Kassel",
+   "plz": "34123",
+   "strasse": "Pfarrstraße 4",
+   "lage": "51.30301,9.53182",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+  },
+  {
    "id": "w406769500",
    "name": "Fahrschule Hildebrandt",
    "web": "https://fahrschule-hildebrandt.de/",
@@ -6331,12 +6341,11 @@
    "plz": "34131",
    "strasse": "Landgraf-Karl-Straße 14",
    "lage": "51.31213,9.44196",
-   "klassen": "C1, C1E, CE, C",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n2614592150",
@@ -6435,6 +6444,22 @@
    "azav": false,
    "grund": "",
    "pschein": false
+  },
+  {
+   "id": "n1514444748",
+   "name": "KVI Fahrschule",
+   "web": "http://kvi-fahrschule.de",
+   "tel": "+49 561 60290771",
+   "mail": "info@kvi-fahrschulen.de",
+   "ort": "Kassel",
+   "plz": "34125",
+   "strasse": "An der Fuldabrücke 2",
+   "lage": "51.31548,9.50551",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n10305078795",
@@ -6841,23 +6866,6 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
-  },
-  {
-   "id": "n5611303244",
-   "name": "Isaak",
-   "web": "https://fahrschule-isaak.de/",
-   "tel": "+4952618087653",
-   "mail": "",
-   "ort": "Lemgo",
-   "plz": "32657",
-   "strasse": "Lagesche Straße 32",
-   "lage": "52.02313,8.89111",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
    "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
   },
   {
@@ -6889,7 +6897,7 @@
    "klassen": "",
    "bus": false,
    "beleg": "",
-   "azav": true,
+   "azav": false,
    "grund": "",
    "pschein": false
   },
@@ -7043,6 +7051,56 @@
    "pschein": false
   },
   {
+   "id": "w284274418",
+   "name": "Fahrschule Pegasus Westheim",
+   "web": "",
+   "tel": "",
+   "mail": "",
+   "ort": "Marsberg",
+   "plz": "34431",
+   "strasse": "Kasseler Straße 31",
+   "lage": "51.49483,8.90795",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": ""
+  },
+  {
+   "id": "w284274819",
+   "name": "Fahrschule Sieke",
+   "web": "https://www.fahrschule-sieke.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Marsberg",
+   "plz": "34431",
+   "strasse": "Kasseler Straße 51",
+   "lage": "51.49571,8.91066",
+   "klassen": "C1E, C1",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n8050001511",
+   "name": "Sieke",
+   "web": "https://www.fahrschule-sieke.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Marsberg",
+   "plz": "34431",
+   "strasse": "Sauerlandstraße 57",
+   "lage": "51.41805,8.77421",
+   "klassen": "C1E, C1",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
    "id": "n1639152087",
    "name": "Fahrschule Gass",
    "web": "",
@@ -7107,6 +7165,22 @@
    "azav": false,
    "grund": "",
    "pschein": false
+  },
+  {
+   "id": "w189868476",
+   "name": "Fahrschule Gerlach GmbH",
+   "web": "",
+   "tel": "",
+   "mail": "",
+   "ort": "Nordharz",
+   "plz": "38871",
+   "strasse": "Wasserstraße 3A",
+   "lage": "51.90223,10.66430",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": ""
   },
   {
    "id": "n10884357665",
@@ -7590,8 +7664,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n2304258763",
@@ -7692,8 +7765,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n5757293660",
@@ -7726,7 +7798,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n7744133315",
@@ -8279,8 +8352,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n11262875134",
@@ -8332,21 +8404,36 @@
    "grund": ""
   },
   {
-   "id": "n14008347475",
-   "name": "Fahrschule Schlender",
-   "web": "https://www.fahrschule-schlender.de/",
-   "tel": "+49 172 5652280",
-   "mail": "info@fahrschule-schlender.de",
-   "ort": "Warburg",
-   "plz": "34414",
-   "strasse": "Bahnhofstraße 31",
-   "lage": "51.49239,9.15647",
+   "id": "n7023553685",
+   "name": "Fahrschule Sattler-Pelka",
+   "web": "https://fahrschule-wernigerode.de/",
+   "tel": "+49 160 94917747",
+   "mail": "",
+   "ort": "Wernigerode",
+   "plz": "38855",
+   "strasse": "Schreiberstraße 21",
+   "lage": "51.84068,10.79317",
    "klassen": "",
    "bus": false,
    "beleg": "",
-   "azav": true,
-   "grund": "",
-   "pschein": false
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl)"
+  },
+  {
+   "id": "w223249369",
+   "name": "Tom's Fahrschule",
+   "web": "",
+   "tel": "+49 3943 44422",
+   "mail": "",
+   "ort": "Wernigerode",
+   "plz": "38855",
+   "strasse": "Am Lüttgegraben 2",
+   "lage": "51.84094,10.78870",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": ""
   },
   {
    "id": "n1685208270",

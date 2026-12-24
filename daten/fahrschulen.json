@@ -1,12 +1,29 @@
 {
  "version": "1.1",
- "stand": "2026-12-23T10:47:02Z",
+ "stand": "2026-12-24T10:57:33Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
  "anzahl": 515,
- "mit_bus": 47,
+ "mit_bus": 50,
  "schulen": [
+  {
+   "id": "n1571201710",
+   "name": "Bildungszentrum für Verkehr Janik",
+   "web": "https://www.bzvjanik.de/",
+   "tel": "+49 5041 77 66 46",
+   "mail": "info@bzvjanik.de",
+   "ort": "",
+   "plz": "",
+   "strasse": "",
+   "lage": "52.21563,9.55634",
+   "klassen": "C, CE, D",
+   "bus": true,
+   "beleg": "Ausbildungsfahrten mit Kraftomnibussen (Klasse D) · Rangier- und Praxisübungen mit Kra",
+   "azav": false,
+   "grund": "",
+   "pschein": false
+  },
   {
    "id": "w228995259",
    "name": "E. Kasten",
@@ -293,23 +310,6 @@
    "pschein": false
   },
   {
-   "id": "n4690480796",
-   "name": "IST Holding GmbH",
-   "web": "https://ist-holding.com/",
-   "tel": "+49 5222 58013-0",
-   "mail": "",
-   "ort": "Bad Salzuflen",
-   "plz": "32108",
-   "strasse": "Daimlerstraße 8",
-   "lage": "52.05567,8.75230",
-   "klassen": "D, C, C1",
-   "bus": true,
-   "beleg": "Theorieunterricht in 7 Tagen Automatik Führerschein LKW Führerschein Klasse C Busführerschein Klasse D LKW & Bus mit Bildungsgutschein Stapler",
-   "azav": true,
-   "grund": "",
-   "pschein": false
-  },
-  {
    "id": "n14000185549",
    "name": "Ingo Hofmann",
    "web": "https://www.ingo22.de/StandorteOeffnungszeiten/Bockenem/index.php/",
@@ -408,6 +408,23 @@
    "bus": true,
    "beleg": "LKW – Klasse CE Bus Bus – Klasse D1 Bus – Klasse D1E Bus – Klasse D",
    "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n9178236873",
+   "name": "Fahrschule Mathias Friedrich",
+   "web": "https://fahrschule-mathias-friedrich.de/",
+   "tel": "",
+   "mail": "",
+   "ort": "Edermünde",
+   "plz": "34295",
+   "strasse": "Klappgasse 2a",
+   "lage": "51.22108,9.38583",
+   "klassen": "C1, C1E, D1E, D, C, CE, D1, DE",
+   "bus": true,
+   "beleg": "Einschluss - Sonstiges Klasse C1E berechtigt zum Führen von Fahrzeugen der Klassen BE, sowie D1E, sofern der Inhaber zum Führen von Fahr",
+   "azav": false,
    "grund": "",
    "pschein": false
   },
@@ -560,6 +577,40 @@
    "klassen": "D, C, C1E, C1, D1E, D1, DE",
    "bus": true,
    "beleg": "den Erwerb eines Führerscheins in allen Klassen anbieten: A, B, C, D, L, M oder T – alles ist möglich. Wir l",
+   "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n11645785168",
+   "name": "Fahrschule Friedrich",
+   "web": "https://fahrschule-mathias-friedrich.de",
+   "tel": "+49 172 2630900;+49 172 2865620",
+   "mail": "info@fahrschule-mathias-friedrich.de",
+   "ort": "Kassel",
+   "plz": "34123",
+   "strasse": "Pfarrstraße 4",
+   "lage": "51.30301,9.53182",
+   "klassen": "C1, C1E, D1E, D, C, CE, D1, DE",
+   "bus": true,
+   "beleg": "Einschluss - Sonstiges Klasse C1E berechtigt zum Führen von Fahrzeugen der Klassen BE, sowie D1E, sofern der Inhaber zum Führen von Fahr",
+   "azav": false,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n1514444748",
+   "name": "KVI Fahrschule",
+   "web": "http://kvi-fahrschule.de",
+   "tel": "+49 561 60290771",
+   "mail": "info@kvi-fahrschulen.de",
+   "ort": "Kassel",
+   "plz": "34125",
+   "strasse": "An der Fuldabrücke 2",
+   "lage": "51.31548,9.50551",
+   "klassen": "C1E, C1, CE, C, D1, D",
+   "bus": true,
+   "beleg": "C und CE Erfahre mehr BUS Klasse D und D1 Erfahre mehr Hier fin",
    "azav": false,
    "grund": "",
    "pschein": false
@@ -849,22 +900,6 @@
    "beleg": "",
    "azav": false,
    "grund": ""
-  },
-  {
-   "id": "n1571201710",
-   "name": "Bildungszentrum für Verkehr Janik",
-   "web": "https://www.bzvjanik.de/",
-   "tel": "+49 5041 77 66 46",
-   "mail": "info@bzvjanik.de",
-   "ort": "",
-   "plz": "",
-   "strasse": "",
-   "lage": "52.21563,9.55634",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n3306107466",
@@ -4304,7 +4339,24 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n4690480796",
+   "name": "IST Holding GmbH",
+   "web": "https://ist-holding.com/",
+   "tel": "+49 5222 58013-0",
+   "mail": "",
+   "ort": "Bad Salzuflen",
+   "plz": "32108",
+   "strasse": "Daimlerstraße 8",
+   "lage": "52.05567,8.75230",
+   "klassen": "",
+   "bus": false,
+   "beleg": "",
+   "azav": false,
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n10539001214",
@@ -5088,8 +5140,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 111] Connection refused>)"
   },
   {
    "id": "n9921615423",
@@ -5122,7 +5173,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (HTTP Error 429: Too Many Requests)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n608963920",
@@ -5172,22 +5224,6 @@
    "beleg": "",
    "azav": false,
    "grund": ""
-  },
-  {
-   "id": "n9178236873",
-   "name": "Fahrschule Mathias Friedrich",
-   "web": "https://fahrschule-mathias-friedrich.de/",
-   "tel": "",
-   "mail": "",
-   "ort": "Edermünde",
-   "plz": "34295",
-   "strasse": "Klappgasse 2a",
-   "lage": "51.22108,9.38583",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n5851741199",
@@ -5626,7 +5662,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (Remote end closed connection without response)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n8729379142",
@@ -5691,8 +5728,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "w677843300",
@@ -5854,12 +5890,11 @@
    "plz": "37075",
    "strasse": "Weender Landstraße 51",
    "lage": "51.54394,9.93178",
-   "klassen": "C, CE, C1, C1E",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n3936191268",
@@ -6339,22 +6374,6 @@
    "pschein": false
   },
   {
-   "id": "n11645785168",
-   "name": "Fahrschule Friedrich",
-   "web": "https://fahrschule-mathias-friedrich.de",
-   "tel": "+49 172 2630900;+49 172 2865620",
-   "mail": "info@fahrschule-mathias-friedrich.de",
-   "ort": "Kassel",
-   "plz": "34123",
-   "strasse": "Pfarrstraße 4",
-   "lage": "51.30301,9.53182",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
-  },
-  {
    "id": "w406769500",
    "name": "Fahrschule Hildebrandt",
    "web": "https://fahrschule-hildebrandt.de/",
@@ -6364,11 +6383,12 @@
    "plz": "34131",
    "strasse": "Landgraf-Karl-Straße 14",
    "lage": "51.31213,9.44196",
-   "klassen": "",
+   "klassen": "C1, C1E, CE, C",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n2614592150",
@@ -6467,22 +6487,6 @@
    "azav": false,
    "grund": "",
    "pschein": false
-  },
-  {
-   "id": "n1514444748",
-   "name": "KVI Fahrschule",
-   "web": "http://kvi-fahrschule.de",
-   "tel": "+49 561 60290771",
-   "mail": "info@kvi-fahrschulen.de",
-   "ort": "Kassel",
-   "plz": "34125",
-   "strasse": "An der Fuldabrücke 2",
-   "lage": "51.31548,9.50551",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
   },
   {
    "id": "n10305078795",
@@ -6889,7 +6893,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 101] Network is unreachable>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n4885268275",
@@ -7706,7 +7711,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n5757293660",
@@ -7838,8 +7844,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (<urlopen error [Errno 111] Connection refused>)"
   },
   {
    "id": "n4919857432",
@@ -8293,7 +8298,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n11262875134",

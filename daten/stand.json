@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-24T10:50:55Z",
+ "erzeugt": "2026-12-25T11:02:01Z",
  "version": "3.10",
  "linienwege": false,
  "verbuende": {
@@ -123,63 +123,63 @@
    "name": "geofabrik",
    "url": "https://download.geofabrik.de/europe/germany/niedersachsen/niedersachsen-latest.osm.pbf",
    "code": "206",
-   "ms": 601,
+   "ms": 764,
    "rolle": "haupt"
   },
   {
    "name": "openstreetmap.fr",
    "url": "https://download.openstreetmap.fr/extracts/europe/germany-latest.osm.pbf",
    "code": "206",
-   "ms": 737,
+   "ms": 758,
    "rolle": "ersatz"
   },
   {
    "name": "overpass-api.de",
    "url": "https://overpass-api.de/api/status",
-   "code": "502",
-   "ms": 688,
+   "code": "200",
+   "ms": 796,
    "rolle": "reserve"
   },
   {
    "name": "overpass.kumi.systems",
    "url": "https://overpass.kumi.systems/api/status",
-   "code": "504",
-   "ms": 390,
+   "code": "200",
+   "ms": 1334,
    "rolle": "reserve"
   },
   {
    "name": "overpass.private.coffee",
    "url": "https://overpass.private.coffee/api/status",
-   "code": "504",
-   "ms": 379,
+   "code": "200",
+   "ms": 480,
    "rolle": "reserve"
   },
   {
    "name": "osrm-oeffentlich",
    "url": "https://router.project-osrm.org/route/v1/driving/9.926800,51.536500;9.935900,51.533200?overview=false",
    "code": "200",
-   "ms": 712,
+   "ms": 523,
    "rolle": "haupt"
   },
   {
    "name": "gtfs.de",
    "url": "https://download.gtfs.de/germany/free/latest.zip",
    "code": "206",
-   "ms": 477,
+   "ms": 569,
    "rolle": "haupt"
   },
   {
    "name": "ghcr.io",
    "url": "https://ghcr.io/v2/",
    "code": "401",
-   "ms": 139,
+   "ms": 98,
    "rolle": "haupt"
   },
   {
    "name": "goebus.de",
    "url": "https://www.goebus.de/_data/verbund-tarife/linien-regeln.json",
    "code": "200",
-   "ms": 1260
+   "ms": 1584
   }
  ],
  "wochenende": {
@@ -209,20 +209,20 @@
  },
  "regeln": true,
  "dauer": {
-  "fahrplandaten_laden": 11,
-  "fahrplandaten_auswerten": 165,
-  "osm_auszug_lesen": 5,
+  "fahrplandaten_laden": 15,
+  "fahrplandaten_auswerten": 229,
+  "osm_auszug_lesen": 6,
   "verbuende": {
-   "vsn": 28,
-   "nvv": 50,
-   "vrb": 38,
-   "rosa": 15,
-   "rvhi": 13,
-   "oeffis": 15
+   "vsn": 35,
+   "nvv": 61,
+   "vrb": 49,
+   "rosa": 19,
+   "rvhi": 17,
+   "oeffis": 18
   },
-  "schulverkehr": 54,
-  "efahrten": 26,
-  "gesamt": 421
+  "schulverkehr": 63,
+  "efahrten": 31,
+  "gesamt": 543
  },
  "osm_quelle": "geofabrik",
  "overpass": [

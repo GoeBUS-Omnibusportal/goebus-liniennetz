@@ -1,11 +1,11 @@
 {
  "version": "1.1",
- "stand": "2026-12-24T10:57:33Z",
+ "stand": "2026-12-25T11:09:39Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
  "anzahl": 515,
- "mit_bus": 50,
+ "mit_bus": 51,
  "schulen": [
   {
    "id": "n1571201710",
@@ -305,6 +305,23 @@
    "klassen": "C1E, C1, CE, C, D1E, D1, DE, D",
    "bus": true,
    "beleg": "Bus – Führerscheinklassen D1, D1E, D und DE Führerscheink",
+   "azav": true,
+   "grund": "",
+   "pschein": false
+  },
+  {
+   "id": "n4690480796",
+   "name": "IST Holding GmbH",
+   "web": "https://ist-holding.com/",
+   "tel": "+49 5222 58013-0",
+   "mail": "",
+   "ort": "Bad Salzuflen",
+   "plz": "32108",
+   "strasse": "Daimlerstraße 8",
+   "lage": "52.05567,8.75230",
+   "klassen": "D, C, C1",
+   "bus": true,
+   "beleg": "Theorieunterricht in 7 Tagen Automatik Führerschein LKW Führerschein Klasse C Busführerschein Klasse D LKW & Bus mit Bildungsgutschein Stapler",
    "azav": true,
    "grund": "",
    "pschein": false
@@ -4343,22 +4360,6 @@
    "pschein": false
   },
   {
-   "id": "n4690480796",
-   "name": "IST Holding GmbH",
-   "web": "https://ist-holding.com/",
-   "tel": "+49 5222 58013-0",
-   "mail": "",
-   "ort": "Bad Salzuflen",
-   "plz": "32108",
-   "strasse": "Daimlerstraße 8",
-   "lage": "52.05567,8.75230",
-   "klassen": "",
-   "bus": false,
-   "beleg": "",
-   "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
-  },
-  {
    "id": "n10539001214",
    "name": "Fahrschule Seifert",
    "web": "",
@@ -5140,7 +5141,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 111] Connection refused>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n9921615423",
@@ -5728,7 +5730,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "w677843300",
@@ -5890,11 +5893,12 @@
    "plz": "37075",
    "strasse": "Weender Landstraße 51",
    "lage": "51.54394,9.93178",
-   "klassen": "",
+   "klassen": "C, CE, C1, C1E",
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error timed out>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n3936191268",
@@ -7844,7 +7848,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (<urlopen error [Errno 111] Connection refused>)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n4919857432",

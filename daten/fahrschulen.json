@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "stand": "2026-12-25T11:09:39Z",
+ "stand": "2026-12-26T10:39:12Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
@@ -1825,8 +1825,7 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "",
-   "pschein": false
+   "grund": "Website nicht erreichbar (The read operation timed out)"
   },
   {
    "id": "n6996939579",

@@ -1,12 +1,12 @@
 # Abgleich der Liniennetze
 
-Erzeugt: 2026-12-25T11:02:01Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
+Erzeugt: 2026-12-26T10:31:48Z · Skript 3.10 · Quelle: DELFI über GTFS.DE (CC BY 4.0), OpenStreetMap (ODbL)
 
 Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## VSN – 152 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 46 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 47 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 800
 - **Weniger als drei Halte:** 800
 - **Gleiche Nummer, mehrere Betreiber:** 160 (Regionalbus Braunschweig, VSN-Direkt), 34 (Göttinger Verkehrsbetriebe, VSN-Direkt)
@@ -19,11 +19,11 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## NVV – 433 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 60 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
-- **Ohne Betreiber in den Fahrplandaten:** 152, 170, 23, 300, 50, 516, 54, 64, 76, 820, 881, 882
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 61 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Ohne Betreiber in den Fahrplandaten:** 152, 170, 23, 300, 50, 516, 54, 64, 76, 881, 882
 - **Weniger als drei Halte:** 152, 170, 74, SEV5
 - **Diese Woche nicht in den Fahrplandaten (aus der Vorwoche behalten):** keine
-- **Neu in den Fahrplandaten:** keine
+- **Neu in den Fahrplandaten:** 800
 - **Nur in OpenStreetMap (network passt zum Verbund):** keine
 - **Nur in der Linienübersicht des Verbunds:** keine
 - **Laut Soll-Liste fehlend:** keine
@@ -67,7 +67,7 @@ Overpass: Geofabrik-Auszug (ohne Overpass)
 
 ## OEFFIS – 74 Linien
 
-- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 16 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
+- **Verlauf:** 0 Linienweg aus den Fahrplandaten, 15 OpenStreetMap, 0 teilweise, 0 nur Haltestellen · OpenStreetMap: ok (Auszug)
 - **Ohne Betreiber in den Fahrplandaten:** 39, 521, 522, 524, 525, 59, 79
 - **Weniger als drei Halte:** 39, 79
 - **Gleiche Nummer, mehrere Betreiber:** 812 (LK Schaumburg, Ostwestfalen-Lippe)

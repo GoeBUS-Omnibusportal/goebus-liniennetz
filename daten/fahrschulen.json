@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "stand": "2026-12-26T10:39:12Z",
+ "stand": "2026-12-27T11:01:01Z",
  "gebiet": "50.75,8.70,52.25,10.80",
  "server": "Geofabrik-Auszug",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Angaben der Fahrschulen auf ihren Websites",
@@ -1825,7 +1825,8 @@
    "bus": false,
    "beleg": "",
    "azav": false,
-   "grund": "Website nicht erreichbar (The read operation timed out)"
+   "grund": "",
+   "pschein": false
   },
   {
    "id": "n6996939579",
@@ -4039,7 +4040,7 @@
    "plz": "38667",
    "strasse": "Herzog-Julius-Straße 33",
    "lage": "51.88418,10.56114",
-   "klassen": "CE, C",
+   "klassen": "",
    "bus": false,
    "beleg": "",
    "azav": false,
@@ -6928,7 +6929,7 @@
    "klassen": "",
    "bus": false,
    "beleg": "",
-   "azav": true,
+   "azav": false,
    "grund": "",
    "pschein": false
   },
